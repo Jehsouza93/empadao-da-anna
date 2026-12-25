@@ -267,7 +267,8 @@ const buscaCep = async n => {
   catch { const d = await pega(`https://brasilapi.com.br/api/cep/v1/${n}`); return d && {rua: d.street, bairro: d.neighborhood, cidade: d.city, uf: d.state}; }
 };
 const dizCep = t => { $('cep-msg').textContent = t; };
-let ultimoCep = '';
+const ENDERECO = ['rua', 'bairro', 'cidade'];
+let ultimoCep = '', veioDoCep = {};
 $('cep').addEventListener('input', async () => {
   const c = $('cep'), n = c.value.replace(/\D/g, '').slice(0, 8);
   if (c.selectionStart === c.value.length) c.value = n.length > 5 ? n.slice(0, 5) + '-' + n.slice(5) : n;
@@ -277,9 +278,12 @@ $('cep').addEventListener('input', async () => {
   let d, falhou = false;
   try { d = await buscaCep(n); } catch { falhou = true; }
   if (ultimoCep !== n) return;   // a pessoa já mudou o CEP
+  // O que veio do CEP anterior não vale para o novo; o que a pessoa digitou fica
+  if (!d) { ENDERECO.forEach(i => { if (veioDoCep[i] && $(i).value === veioDoCep[i]) $(i).value = ''; }); veioDoCep = {}; atualiza(); }
   if (falhou) return dizCep('Não consegui buscar agora. Preencha o endereço abaixo.');
   if (!d) return dizCep('Não encontrei esse CEP. Confira os números ou preencha abaixo.');
   $('rua').value = d.rua || ''; $('bairro').value = d.bairro || ''; $('cidade').value = d.cidade ? `${d.cidade}/${d.uf}` : '';
+  veioDoCep = Object.fromEntries(ENDERECO.map(i => [i, $(i).value]));
   dizCep(d.rua ? 'Endereço encontrado. Falta o número.' : 'Encontrei a cidade. Complete a rua e o bairro.');
   atualiza();
   if (document.activeElement === c) $(d.rua ? 'numero' : 'rua').focus();
