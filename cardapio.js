@@ -4,6 +4,7 @@ const CARDAPIO = {
   WHATS: '5511968829808',            // 55 + DDD + número, só dígitos
   WHATS_TEXTO: '(11) 96882-9808',    // como aparece no site
   TAMANHOS: ['Individual', '500 ml', '1,5 litro'],
+  DETALHES: ['1 unidade', 'Para dividir', 'O maior'],   // aparece embaixo do tamanho
   // precos: na mesma ordem dos tamanhos acima
   SABORES: [
     {
