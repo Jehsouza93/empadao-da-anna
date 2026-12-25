@@ -26,7 +26,7 @@ def modo(x, titulo):
 <div class="campo cep"><label for="cep">CEP</label><input id="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" aria-describedby="cep-msg"><p class="nota" id="cep-msg" role="status">Digite o CEP e o endereço aparece sozinho. <a target="_blank" rel="noopener" href="https://buscacepinter.correios.com.br/">Não sei meu CEP</a></p></div>
 <div class="campo larga"><label for="rua">Rua</label><input id="rua" autocomplete="address-line1" maxlength="120"></div>
 <div class="campo"><label for="numero">Número</label><input id="numero" maxlength="12"></div>
-<div class="campo"><label for="compl">Complemento (opcional)</label><input id="compl" autocomplete="address-line2" maxlength="80" placeholder="Apto, bloco, referência"></div>
+<div class="campo"><label for="compl">Complemento</label><input id="compl" autocomplete="address-line2" maxlength="80" placeholder="Opcional"></div>
 <div class="campo"><label for="bairro">Bairro</label><input id="bairro" autocomplete="address-level3" maxlength="80"></div>
 <div class="campo"><label for="cidade">Cidade</label><input id="cidade" autocomplete="address-level2" maxlength="80"></div></div>
 <p class="nota" id="ret-msg-{x}" hidden>Endereço exato enviado na confirmação pelo WhatsApp.</p></fieldset>'''

@@ -83,8 +83,8 @@ const problemas = () => {
   return p;
 };
 const mostraErros = so => {
-  todos('#cardapio .erro, #form .erro').forEach(e => e.remove());
-  todos('#cardapio [aria-invalid], #form [aria-invalid]').forEach(e => { e.removeAttribute('aria-invalid'); });
+  todos('#form .erro').forEach(e => e.remove());
+  todos('#form [aria-invalid]').forEach(e => { e.removeAttribute('aria-invalid'); });
   const p = problemas().filter(x => so ? x[0] === so : tentou);
   p.filter(x => x[1]).forEach(([id, texto]) => {
     const e = document.createElement('p');
@@ -118,8 +118,6 @@ const atualiza = () => {
   $('volta-itens').textContent = ultimo.map(l => `${l.q}x ${nome(l)}`).join(', ');
   todos('[name=modo-a]').forEach(r => { r.checked = r.value === modo; });
   $('box-a').hidden = !ent; $('ret-msg-a').hidden = modo !== 'ret';
-  $('receber').hidden = !modo;
-  $('receber').firstElementChild.textContent = ent ? 'Entrega por aplicativo' + (texto('rua') ? ': ' + endereco() : '') : 'Retirada no Jd. São Luís';
   todos('.limpar').forEach(b => { b.hidden = !(s.n || modo || ['data', 'hora', 'pag', 'obs'].some(texto)); });
   $('enviar').href = problemas().length ? '#pedido' : linkWhats();
   $('passo').hidden = true;
@@ -288,7 +286,6 @@ $('cep').addEventListener('input', async () => {
   atualiza();
   if (document.activeElement === c) $(d.rua ? 'numero' : 'rua').focus();
 });
-$('box-a').addEventListener('input', () => atualiza());
 $('fone').addEventListener('input', () => {
   const c = $('fone'), d = c.value.replace(/\D/g, '');
   if (c.selectionStart !== c.value.length || d.length > 11 || d.length < 3) return;

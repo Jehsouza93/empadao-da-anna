@@ -145,7 +145,6 @@ header .btn{min-height:44px;padding:8px 14px;font-size:15px}
 .rodape{align-items:center;display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;border-top:1px solid var(--linha);margin-top:4px;padding-top:8px}
 .limpar{min-height:44px;padding:8px 20px;border:2px solid var(--erro);border-radius:99px;background:#fff;color:var(--erro);font-weight:600;font-size:15px}
 .limpar:hover{background:var(--erro);color:#fff}#cardapio>.limpar{margin-top:14px}
-.receber{font-size:15px;margin-bottom:14px;overflow-wrap:anywhere}.receber a{font-weight:600}
 form{display:grid;gap:20px}
 .endereco .campo{align-self:start}.campo>label,.quando legend{font-weight:500;display:block;margin-bottom:6px;padding:0}
 input:not([type=radio],[type=checkbox]),textarea,select{width:100%;min-height:50px;padding:11px 14px;border:2px solid var(--linha);border-radius:var(--raio-campo);background:#fff;color:var(--texto);font:16px/1.5 var(--corpo)}
@@ -259,22 +258,10 @@ header nav{display:flex}.marca{font-size:21px}
 </ol>
 </section>
 <section class="faixa" id="cardapio">
-<fieldset class="modo"><legend>Como você quer seu pedido hoje?</legend>
-<div class="modos" id="modos-a">
-<label><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M10 20v-5h4v5"/></svg>Retirar no Jd. São Luís<input type="radio" name="modo-a" id="ret-a" value="ret"><span class="ok"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-width="3"/></svg></span></label>
-<label><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17" r="2.5"/><circle cx="18.5" cy="17" r="2.5"/><path d="M8 17h7c0-4 1-6 3-7l-1.5-5H14M3 13h7l1.5 4M3 6h6v5H3z"/></svg>Entrega por aplicativo<input type="radio" name="modo-a" id="ent-a" value="ent"><span class="ok"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-width="3"/></svg></span></label></div>
-<div class="extra endereco" id="box-a" hidden>
-<div class="campo cep"><label for="cep">CEP</label><input id="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" aria-describedby="cep-msg"><p class="nota" id="cep-msg" role="status">Digite o CEP e o endereço aparece sozinho. <a target="_blank" rel="noopener" href="https://buscacepinter.correios.com.br/">Não sei meu CEP</a></p></div>
-<div class="campo larga"><label for="rua">Rua</label><input id="rua" autocomplete="address-line1" maxlength="120"></div>
-<div class="campo"><label for="numero">Número</label><input id="numero" maxlength="12"></div>
-<div class="campo"><label for="compl">Complemento (opcional)</label><input id="compl" autocomplete="address-line2" maxlength="80" placeholder="Apto, bloco, referência"></div>
-<div class="campo"><label for="bairro">Bairro</label><input id="bairro" autocomplete="address-level3" maxlength="80"></div>
-<div class="campo"><label for="cidade">Cidade</label><input id="cidade" autocomplete="address-level2" maxlength="80"></div></div>
-<p class="nota" id="ret-msg-a" hidden>Endereço exato enviado na confirmação pelo WhatsApp.</p></fieldset>
-<div class="volta" id="volta" hidden><span><b>Que bom ter você de volta!</b><span id="volta-itens"></span></span><button class="btn repetir" type="button">Repetir meu último pedido</button></div>
-<h2 style="margin-top:36px">Cardápio</h2>
+<h2>Cardápio</h2>
 <p class="sub">Toque em Selecionar no tamanho que quiser. Pode misturar sabores.</p>
 <button class="limpar" type="button" hidden>Limpar pedido</button>
+<div class="volta" id="volta" hidden><span><b>Que bom ter você de volta!</b><span id="volta-itens"></span></span><button class="btn repetir" type="button">Repetir meu último pedido</button></div>
 <section class="cat" id="cat-empadoes" aria-label="Empadões"><div class="menu"><article class="dish"><img src="fotos/frango.webp" data-foto="frango" alt="Recheio de frango desfiado cremoso com milho" width="440" height="330" decoding="async">
 <div><div class="txt"><h4>Frango com Catupiry</h4><p>Frango cremoso com Catupiry.</p></div>
 <div class="sizes"><div class="size"><span><b>Individual</b><small>1 unidade</small></span><span class="preco">R$ 18,00</span><span class="qty">
@@ -322,6 +309,18 @@ header nav{display:flex}.marca{font-size:21px}
 <div class="rodape" id="rodape" hidden><button class="limpar" type="button">Limpar pedido</button><a class="link" style="display:flex;align-items:center" href="#cat-empadoes">Adicionar mais itens</a></div>
 </div>
 <form id="form" novalidate>
+<fieldset class="modo"><legend>Como você quer seu pedido hoje?</legend>
+<div class="modos" id="modos-a">
+<label><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M10 20v-5h4v5"/></svg>Retirar no Jd. São Luís<input type="radio" name="modo-a" id="ret-a" value="ret"><span class="ok"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-width="3"/></svg></span></label>
+<label><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17" r="2.5"/><circle cx="18.5" cy="17" r="2.5"/><path d="M8 17h7c0-4 1-6 3-7l-1.5-5H14M3 13h7l1.5 4M3 6h6v5H3z"/></svg>Entrega por aplicativo<input type="radio" name="modo-a" id="ent-a" value="ent"><span class="ok"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-width="3"/></svg></span></label></div>
+<div class="extra endereco" id="box-a" hidden>
+<div class="campo cep"><label for="cep">CEP</label><input id="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" aria-describedby="cep-msg"><p class="nota" id="cep-msg" role="status">Digite o CEP e o endereço aparece sozinho. <a target="_blank" rel="noopener" href="https://buscacepinter.correios.com.br/">Não sei meu CEP</a></p></div>
+<div class="campo larga"><label for="rua">Rua</label><input id="rua" autocomplete="address-line1" maxlength="120"></div>
+<div class="campo"><label for="numero">Número</label><input id="numero" maxlength="12"></div>
+<div class="campo"><label for="compl">Complemento</label><input id="compl" autocomplete="address-line2" maxlength="80" placeholder="Opcional"></div>
+<div class="campo"><label for="bairro">Bairro</label><input id="bairro" autocomplete="address-level3" maxlength="80"></div>
+<div class="campo"><label for="cidade">Cidade</label><input id="cidade" autocomplete="address-level2" maxlength="80"></div></div>
+<p class="nota" id="ret-msg-a" hidden>Endereço exato enviado na confirmação pelo WhatsApp.</p></fieldset>
 <div class="campo"><label for="nome">Seu nome</label><input id="nome" autocomplete="name" maxlength="80"></div>
 <div class="campo"><label for="fone">Seu telefone com DDD</label><input id="fone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(11) 90000-0000"></div>
 <fieldset class="campo quando"><legend>Para que dia e horário?</legend><div class="dupla">
@@ -334,7 +333,6 @@ header nav{display:flex}.marca{font-size:21px}
 </form>
 <div class="caixa fecho">
 <div class="total"><span>Total <small id="ressalva"></small></span><output id="total">R$ 0,00</output></div>
-<p class="receber" id="receber" hidden><span></span> <a href="#modos-a">Trocar</a></p>
 <div id="faltou" role="alert" hidden><b>Falta pouco! Complete:</b><ul></ul></div>
 <a class="btn" id="enviar" target="_blank" rel="noopener" href="#pedido"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.6z"/><path d="M8.5 8.5c0 4 3 7 7 7l.8-2-2.3-1-1 1c-1.2-.5-2-1.3-2.5-2.5l1-1-1-2.3z"/></svg>Enviar pelo WhatsApp</a>
 <p class="nota">O WhatsApp abre com o pedido escrito. Confira e toque em enviar.</p>
@@ -476,8 +474,8 @@ const problemas = () => {
   return p;
 };
 const mostraErros = so => {
-  todos('#cardapio .erro, #form .erro').forEach(e => e.remove());
-  todos('#cardapio [aria-invalid], #form [aria-invalid]').forEach(e => { e.removeAttribute('aria-invalid'); });
+  todos('#form .erro').forEach(e => e.remove());
+  todos('#form [aria-invalid]').forEach(e => { e.removeAttribute('aria-invalid'); });
   const p = problemas().filter(x => so ? x[0] === so : tentou);
   p.filter(x => x[1]).forEach(([id, texto]) => {
     const e = document.createElement('p');
@@ -511,8 +509,6 @@ const atualiza = () => {
   $('volta-itens').textContent = ultimo.map(l => `${l.q}x ${nome(l)}`).join(', ');
   todos('[name=modo-a]').forEach(r => { r.checked = r.value === modo; });
   $('box-a').hidden = !ent; $('ret-msg-a').hidden = modo !== 'ret';
-  $('receber').hidden = !modo;
-  $('receber').firstElementChild.textContent = ent ? 'Entrega por aplicativo' + (texto('rua') ? ': ' + endereco() : '') : 'Retirada no Jd. São Luís';
   todos('.limpar').forEach(b => { b.hidden = !(s.n || modo || ['data', 'hora', 'pag', 'obs'].some(texto)); });
   $('enviar').href = problemas().length ? '#pedido' : linkWhats();
   $('passo').hidden = true;
@@ -681,7 +677,6 @@ $('cep').addEventListener('input', async () => {
   atualiza();
   if (document.activeElement === c) $(d.rua ? 'numero' : 'rua').focus();
 });
-$('box-a').addEventListener('input', () => atualiza());
 $('fone').addEventListener('input', () => {
   const c = $('fone'), d = c.value.replace(/\D/g, '');
   if (c.selectionStart !== c.value.length || d.length > 11 || d.length < 3) return;

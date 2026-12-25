@@ -10,11 +10,11 @@ Cabeçalho fixo ........ marca, menu, sacola com quantidade
 Abertura .............. foto, título, [Montar meu pedido]
 Como funciona ......... 4 passos curtos
 Cardápio
-  Seletor ............. Retirar no Jd. São Luís | Entrega por aplicativo
-                        entrega: CEP preenche rua, bairro e cidade
   Empadões ............ 4 sabores, 3 tamanhos, [Selecionar] ou [-] 1 [+]
   Festa ............... conversa com a Anna no WhatsApp
 Seu pedido ............ caixinha, dados, dia e horário, pagamento, total, [Enviar pelo WhatsApp]
+  Seletor ............. Retirar no Jd. São Luís | Entrega por aplicativo
+                        entrega: CEP preenche rua, bairro e cidade
                         [Personalizar] troca tamanho e sabor e inclui embalagem e bilhete
 Sobre nós
 Da panela ao forno
