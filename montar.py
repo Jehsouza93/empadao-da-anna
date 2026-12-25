@@ -22,13 +22,15 @@ def modo(x, titulo):
 <div class="modos" id="modos-{x}">
 <label>{LOJA}Retirar no Jd. São Luís<input type="radio" name="modo-{x}" id="ret-{x}" value="ret">{CERTO}</label>
 <label>{MOTO}Entrega por aplicativo<input type="radio" name="modo-{x}" id="ent-{x}" value="ent">{CERTO}</label></div>
-<div class="extra endereco" id="box-{x}" hidden>
-<div class="campo cep"><label for="cep">CEP</label><input id="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" aria-describedby="cep-msg"><p class="nota" id="cep-msg" role="status">Digite o CEP e o endereço aparece sozinho. <a target="_blank" rel="noopener" href="https://buscacepinter.correios.com.br/">Não sei meu CEP</a></p></div>
+<div class="extra grade par endereco" id="box-{x}" hidden>
+<div class="campo"><label for="cep">CEP</label><input id="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" aria-describedby="cep-msg"></div>
+<a class="sem-cep" target="_blank" rel="noopener" href="https://buscacepinter.correios.com.br/">Não sei meu CEP</a>
+<p class="nota larga" id="cep-msg" role="status">Digite o CEP e o endereço aparece sozinho.</p>
 <div class="campo larga"><label for="rua">Rua</label><input id="rua" autocomplete="address-line1" maxlength="120"></div>
 <div class="campo"><label for="numero">Número</label><input id="numero" maxlength="12"></div>
 <div class="campo"><label for="compl">Complemento</label><input id="compl" autocomplete="address-line2" maxlength="80" placeholder="Opcional"></div>
-<div class="campo"><label for="bairro">Bairro</label><input id="bairro" autocomplete="address-level3" maxlength="80"></div>
-<div class="campo"><label for="cidade">Cidade</label><input id="cidade" autocomplete="address-level2" maxlength="80"></div></div>
+<div class="campo local"><label for="bairro">Bairro</label><input id="bairro" autocomplete="address-level3" maxlength="80"></div>
+<div class="campo local"><label for="cidade">Cidade</label><input id="cidade" autocomplete="address-level2" maxlength="80"></div></div>
 <p class="nota" id="ret-msg-{x}" hidden>Endereço exato enviado na confirmação pelo WhatsApp.</p></fieldset>'''
 
 def tamanho(s, t):

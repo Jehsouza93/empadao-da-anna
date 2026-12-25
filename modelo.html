@@ -68,16 +68,23 @@
 <div class="rodape" id="rodape" hidden><button class="limpar" type="button">Limpar pedido</button><a class="link" style="display:flex;align-items:center" href="#cat-empadoes">Adicionar mais itens</a></div>
 </div>
 <form id="form" novalidate>
+<div class="caixa bloco">
 @@MODO:a:Como você quer seu pedido hoje?@@
-<div class="campo"><label for="nome">Seu nome</label><input id="nome" autocomplete="name" maxlength="80"></div>
-<div class="campo"><label for="fone">Seu telefone com DDD</label><input id="fone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(11) 90000-0000"></div>
-<fieldset class="campo quando"><legend>Para que dia e horário?</legend><div class="dupla">
-<div><label for="data">Dia</label><input id="data" type="date"></div>
-<div><label for="hora">Horário</label><input id="hora" type="time"></div></div>
-<!--se:info--><p class="nota">Prazo mínimo: @@PRAZO@@</p><!--fim--></fieldset>
-<div class="campo"><label for="pag">Forma de pagamento</label><select id="pag"><option value="">Selecione</option><option>Pix</option><option>Cartão de crédito</option><option>Cartão de débito</option></select></div>
-<div class="campo"><label for="obs">Observações (opcional)</label><textarea id="obs" maxlength="400" placeholder="Troco, ponto de referência"></textarea></div>
-<p class="nota" style="margin:0">Seus dados ficam só neste aparelho e vão na mensagem para a Anna. O CEP é consultado no ViaCEP.</p>
+</div>
+<div class="caixa bloco grade">
+<h3>Seus dados</h3>
+<div class="campo"><label for="nome">Nome</label><input id="nome" autocomplete="name" maxlength="80"></div>
+<div class="campo"><label for="fone">Telefone com DDD</label><input id="fone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(11) 90000-0000"></div>
+</div>
+<div class="caixa bloco grade par">
+<h3>Quando e como pagar</h3>
+<div class="campo"><label for="data">Dia</label><input id="data" type="date"></div>
+<div class="campo"><label for="hora">Horário</label><input id="hora" type="time"></div>
+<!--se:info--><p class="nota larga">Prazo mínimo: @@PRAZO@@</p><!--fim-->
+<div class="campo larga"><label for="pag">Forma de pagamento</label><select id="pag"><option value="">Selecione</option><option>Pix</option><option>Cartão de crédito</option><option>Cartão de débito</option></select></div>
+<div class="campo larga"><label for="obs">Observações (opcional)</label><textarea id="obs" maxlength="400" placeholder="Troco, ponto de referência"></textarea></div>
+</div>
+<p class="nota aviso-dados">Seus dados ficam só neste aparelho e vão na mensagem para a Anna. O CEP é consultado no ViaCEP.</p>
 </form>
 <div class="caixa fecho">
 <div class="total"><span>Total <small id="ressalva"></small></span><output id="total">R$ 0,00</output></div>

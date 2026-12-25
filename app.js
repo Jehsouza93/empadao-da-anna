@@ -97,6 +97,8 @@ const mostraErros = so => {
 };
 const vaiPara = id => { const e = $(id); (e.matches('.modos') ? e.querySelector('input') : e).focus({preventScroll: true}); e.scrollIntoView({block: 'center'}); };
 
+const dizCep = t => { $('cep-msg').textContent = t; };
+
 /* ---------- Atualiza a página ---------- */
 const doTamanho = chave => { const [s, tam] = chave.split(':'); return itens.filter(l => l.tipo === 'sabor' && l.id === s && l.tam === tam); };
 const atualiza = () => {
@@ -117,6 +119,7 @@ const atualiza = () => {
   $('volta').hidden = s.n > 0 || !ultimo.length; $('repetir2').hidden = !ultimo.length;
   $('volta-itens').textContent = ultimo.map(l => `${l.q}x ${nome(l)}`).join(', ');
   todos('[name=modo-a]').forEach(r => { r.checked = r.value === modo; });
+  if (texto('rua') && $('cep-msg').textContent.startsWith('Digite')) dizCep('');
   $('box-a').hidden = !ent; $('ret-msg-a').hidden = modo !== 'ret';
   todos('.limpar').forEach(b => { b.hidden = !(s.n || modo || ['data', 'hora', 'pag', 'obs'].some(texto)); });
   $('enviar').href = problemas().length ? '#pedido' : linkWhats();
@@ -264,7 +267,6 @@ const buscaCep = async n => {
   try { const d = await pega(`https://viacep.com.br/ws/${n}/json/`); return !d || d.erro ? null : {rua: d.logradouro, bairro: d.bairro, cidade: d.localidade, uf: d.uf}; }
   catch { const d = await pega(`https://brasilapi.com.br/api/cep/v1/${n}`); return d && {rua: d.street, bairro: d.neighborhood, cidade: d.city, uf: d.state}; }
 };
-const dizCep = t => { $('cep-msg').textContent = t; };
 const ENDERECO = ['rua', 'bairro', 'cidade'];
 let ultimoCep = '', veioDoCep = {};
 $('cep').addEventListener('input', async () => {
