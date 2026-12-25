@@ -30,7 +30,7 @@
 <p class="teste"><b>Site em teste: os pedidos não serão preparados.</b> O que está <mark class="ph">assim</mark> ainda falta confirmar com a Anna.</p>
 <header>
 <a class="marca" href="#inicio"><img src="@@foto:logo@@" alt="" width="160" height="160">Empadão da Anna</a>
-<nav aria-label="Principal"><a href="#cardapio">Cardápio</a><a href="#info">Prazos e entrega</a><a href="#sobre-nos">Sobre nós</a><a href="#duvidas">Dúvidas</a></nav>
+<nav aria-label="Principal"><a href="#cardapio">Cardápio</a><!--se:info--><a href="#info">Prazos e entrega</a><!--fim--><a href="#sobre-nos">Sobre nós</a><a href="#duvidas">Dúvidas</a></nav>
 <a class="btn" href="#pedido">@@SACOLA@@<span class="palavra">Pedido</span><span class="num" id="num" aria-label="itens">0</span></a>
 </header>
 <main id="inicio">
@@ -74,7 +74,7 @@
 <fieldset class="campo quando"><legend>Para que dia e horário?</legend><div class="dupla">
 <div><label for="data">Dia</label><input id="data" type="date"></div>
 <div><label for="hora">Horário</label><input id="hora" type="time"></div></div>
-<p class="nota">Prazo mínimo: @@PRAZO@@</p></fieldset>
+<!--se:info--><p class="nota">Prazo mínimo: @@PRAZO@@</p><!--fim--></fieldset>
 <div class="campo"><label for="pag">Forma de pagamento</label><select id="pag"><option value="">Selecione</option><option>Pix</option><option>Cartão de crédito</option><option>Cartão de débito</option></select></div>
 <div class="campo"><label for="obs">Observações (opcional)</label><textarea id="obs" maxlength="400" placeholder="Troco, ponto de referência"></textarea></div>
 <p class="nota" style="margin:0">Seus dados ficam só neste aparelho e vão na mensagem para a Anna. O CEP é consultado no ViaCEP.</p>
@@ -104,15 +104,15 @@
 <figure><img src="@@foto:g-pronto@@" alt="Empadas individuais douradas sobre uma tábua de madeira" width="560" height="448" loading="lazy" decoding="async"><figcaption>Dourados e prontos para a encomenda</figcaption></figure>
 </div>
 </section>
-<section class="faixa fala" id="depoimentos">
+<!--se:depoimentos--><section class="faixa fala" id="depoimentos">
 <h2>Quem já provou</h2>
 <div class="falas">@@DEPOIMENTOS@@</div>
 </section>
-<section class="faixa" id="info">
+<!--fim--><!--se:info--><section class="faixa" id="info">
 <h2>Antes de encomendar</h2>
 <dl class="info">@@INFO@@</dl>
 </section>
-<section class="faixa faq" id="duvidas">
+<!--fim--><section class="faixa faq" id="duvidas">
 <h2 style="margin-bottom:14px">Dúvidas</h2>
 <details><summary>Como sei que meu pedido foi aceito?</summary><p>O site só escreve a mensagem. O pedido vale depois que você envia no WhatsApp e a Anna confirma na conversa.</p></details>
 <details><summary>Como recebo meu pedido?</summary><p>Você pode retirar no local, no Jardim São Luís, ou pedir a entrega por aplicativo. O endereço de retirada e a taxa de entrega são combinados pelo WhatsApp.</p></details>

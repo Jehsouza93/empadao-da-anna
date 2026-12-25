@@ -238,7 +238,7 @@ header nav{display:flex}.marca{font-size:21px}
 <p class="teste"><b>Site em teste: os pedidos não serão preparados.</b> O que está <mark class="ph">assim</mark> ainda falta confirmar com a Anna.</p>
 <header>
 <a class="marca" href="#inicio"><img src="fotos/logo.webp" alt="" width="160" height="160">Empadão da Anna</a>
-<nav aria-label="Principal"><a href="#cardapio">Cardápio</a><a href="#info">Prazos e entrega</a><a href="#sobre-nos">Sobre nós</a><a href="#duvidas">Dúvidas</a></nav>
+<nav aria-label="Principal"><a href="#cardapio">Cardápio</a><a href="#sobre-nos">Sobre nós</a><a href="#duvidas">Dúvidas</a></nav>
 <a class="btn" href="#pedido"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22"><path d="M5 8h14l-1 12H6z"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/></svg><span class="palavra">Pedido</span><span class="num" id="num" aria-label="itens">0</span></a>
 </header>
 <main id="inicio">
@@ -326,7 +326,7 @@ header nav{display:flex}.marca{font-size:21px}
 <fieldset class="campo quando"><legend>Para que dia e horário?</legend><div class="dupla">
 <div><label for="data">Dia</label><input id="data" type="date"></div>
 <div><label for="hora">Horário</label><input id="hora" type="time"></div></div>
-<p class="nota">Prazo mínimo: <mark class="ph">Quantas horas ou dias antes</mark></p></fieldset>
+</fieldset>
 <div class="campo"><label for="pag">Forma de pagamento</label><select id="pag"><option value="">Selecione</option><option>Pix</option><option>Cartão de crédito</option><option>Cartão de débito</option></select></div>
 <div class="campo"><label for="obs">Observações (opcional)</label><textarea id="obs" maxlength="400" placeholder="Troco, ponto de referência"></textarea></div>
 <p class="nota" style="margin:0">Seus dados ficam só neste aparelho e vão na mensagem para a Anna. O CEP é consultado no ViaCEP.</p>
@@ -356,14 +356,6 @@ header nav{display:flex}.marca{font-size:21px}
 <figure><img src="fotos/g-pronto.webp" alt="Empadas individuais douradas sobre uma tábua de madeira" width="560" height="448" loading="lazy" decoding="async"><figcaption>Dourados e prontos para a encomenda</figcaption></figure>
 </div>
 </section>
-<section class="faixa fala" id="depoimentos">
-<h2>Quem já provou</h2>
-<div class="falas"><blockquote><mark class="ph">Depoimento curto de cliente, com autorização</mark><footer><mark class="ph">Nome e bairro</mark></footer></blockquote><blockquote><mark class="ph">Depoimento curto de cliente, com autorização</mark><footer><mark class="ph">Nome e bairro</mark></footer></blockquote><blockquote><mark class="ph">Depoimento curto de cliente, com autorização</mark><footer><mark class="ph">Nome e bairro</mark></footer></blockquote></div>
-</section>
-<section class="faixa" id="info">
-<h2>Antes de encomendar</h2>
-<dl class="info"><div><dt>Prazo mínimo</dt><dd><mark class="ph">Quantas horas ou dias antes</mark></dd></div><div><dt>Horário de atendimento</dt><dd><mark class="ph">Dias da semana e horários</mark></dd></div><div><dt>Entrega por aplicativo</dt><dd><mark class="ph">Bairros atendidos</mark>. A taxa é combinada pelo WhatsApp.</dd></div><div><dt>Retirada</dt><dd>Jardim São Luís, Zona Sul. O endereço exato vai na confirmação.</dd></div></dl>
-</section>
 <section class="faixa faq" id="duvidas">
 <h2 style="margin-bottom:14px">Dúvidas</h2>
 <details><summary>Como sei que meu pedido foi aceito?</summary><p>O site só escreve a mensagem. O pedido vale depois que você envia no WhatsApp e a Anna confirma na conversa.</p></details>
@@ -387,7 +379,7 @@ header nav{display:flex}.marca{font-size:21px}
 <div class="barra-modal"><span class="mais-menos"><button type="button" id="menos" aria-label="Diminuir quantidade">−</button><output id="qtd" aria-label="Quantidade">1</output><button type="button" id="mais" aria-label="Aumentar quantidade">+</button></span><button class="btn" type="button" id="por"></button></div>
 </dialog>
 
-<script type="application/json" id="dados">{"whats": "5511986461795", "whatsTexto": "(11) 98646-1795", "info": [{"titulo": "Prazo mínimo", "texto": "[Quantas horas ou dias antes]"}, {"titulo": "Horário de atendimento", "texto": "[Dias da semana e horários]"}, {"titulo": "Entrega por aplicativo", "texto": "[Bairros atendidos]. A taxa é combinada pelo WhatsApp."}, {"titulo": "Retirada", "texto": "Jardim São Luís, Zona Sul. O endereço exato vai na confirmação."}], "tamanhos": [{"id": "ind", "nome": "Individual", "rende": "1 unidade"}, {"id": "m", "nome": "500 ml", "rende": "Para dividir"}, {"id": "g", "nome": "1,5 litro", "rende": "O maior"}], "sabores": [{"id": "frango", "nome": "Frango com Catupiry", "produto": "Empadão de frango com Catupiry", "desc": "Frango cremoso com Catupiry.", "precos": {"ind": 18, "m": 25, "g": 115}, "foto": "frango", "alt": "Recheio de frango desfiado cremoso com milho"}, {"id": "palmito", "nome": "Palmito", "produto": "Empadão de palmito", "desc": "Recheio de palmito.", "precos": {"ind": 18, "m": 25, "g": 115}, "foto": "palmito", "alt": "Recheio cremoso claro em um pote"}, {"id": "seca", "nome": "Carne seca", "produto": "Empadão de carne seca", "selo": "Queridinha dos clientes", "desc": "Carne seca desfiada, no ponto certo.", "precos": {"ind": 22, "m": 29, "g": 119}, "foto": "seca", "alt": "Carne seca desfiada na frigideira"}, {"id": "maluca", "nome": "Carne maluca", "produto": "Empadão de carne maluca", "desc": "Recheio de carne maluca.", "precos": {"ind": 22, "m": 29, "g": 119}, "foto": "maluca", "alt": "Empadas douradas sobre uma tábua de madeira"}], "caixas": [], "adicionais": [{"id": "presente", "nome": "Embalagem para presente", "preco": null}, {"id": "extra1", "nome": "[Nome do adicional]", "preco": null}], "depoimentos": [{"texto": "[Depoimento curto de cliente, com autorização]", "nome": "[Nome e bairro]"}, {"texto": "[Depoimento curto de cliente, com autorização]", "nome": "[Nome e bairro]"}, {"texto": "[Depoimento curto de cliente, com autorização]", "nome": "[Nome e bairro]"}]}</script>
+<script type="application/json" id="dados">{"whats": "5511986461795", "whatsTexto": "(11) 98646-1795", "mostrar": {"depoimentos": false, "info": false}, "info": [{"titulo": "Prazo mínimo", "texto": "[Quantas horas ou dias antes]"}, {"titulo": "Horário de atendimento", "texto": "[Dias da semana e horários]"}, {"titulo": "Entrega por aplicativo", "texto": "[Bairros atendidos]. A taxa é combinada pelo WhatsApp."}, {"titulo": "Retirada", "texto": "Jardim São Luís, Zona Sul. O endereço exato vai na confirmação."}], "tamanhos": [{"id": "ind", "nome": "Individual", "rende": "1 unidade"}, {"id": "m", "nome": "500 ml", "rende": "Para dividir"}, {"id": "g", "nome": "1,5 litro", "rende": "O maior"}], "sabores": [{"id": "frango", "nome": "Frango com Catupiry", "produto": "Empadão de frango com Catupiry", "desc": "Frango cremoso com Catupiry.", "precos": {"ind": 18, "m": 25, "g": 115}, "foto": "frango", "alt": "Recheio de frango desfiado cremoso com milho"}, {"id": "palmito", "nome": "Palmito", "produto": "Empadão de palmito", "desc": "Recheio de palmito.", "precos": {"ind": 18, "m": 25, "g": 115}, "foto": "palmito", "alt": "Recheio cremoso claro em um pote"}, {"id": "seca", "nome": "Carne seca", "produto": "Empadão de carne seca", "selo": "Queridinha dos clientes", "desc": "Carne seca desfiada, no ponto certo.", "precos": {"ind": 22, "m": 29, "g": 119}, "foto": "seca", "alt": "Carne seca desfiada na frigideira"}, {"id": "maluca", "nome": "Carne maluca", "produto": "Empadão de carne maluca", "desc": "Recheio de carne maluca.", "precos": {"ind": 22, "m": 29, "g": 119}, "foto": "maluca", "alt": "Empadas douradas sobre uma tábua de madeira"}], "caixas": [], "adicionais": [{"id": "presente", "nome": "Embalagem para presente", "preco": null}, {"id": "extra1", "nome": "[Nome do adicional]", "preco": null}], "depoimentos": [{"texto": "[Depoimento curto de cliente, com autorização]", "nome": "[Nome e bairro]"}, {"texto": "[Depoimento curto de cliente, com autorização]", "nome": "[Nome e bairro]"}, {"texto": "[Depoimento curto de cliente, com autorização]", "nome": "[Nome e bairro]"}]}</script>
 <script>
 {
 const D = JSON.parse(document.getElementById('dados').textContent);

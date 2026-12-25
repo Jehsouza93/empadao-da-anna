@@ -18,8 +18,8 @@ Seu pedido ............ caixinha, dados, dia e horário, pagamento, total, [Envi
                         [Personalizar] troca tamanho e sabor e inclui embalagem e bilhete
 Sobre nós
 Da panela ao forno
-Quem já provou ........ 3 depoimentos
-Antes de encomendar ... prazo, horário, entrega, retirada
+Quem já provou ........ (escondida)
+Antes de encomendar ... (escondida)
 Dúvidas
 Barra fixa ............ X itens • R$ XX,XX [Ver pedido]
 ```
@@ -29,6 +29,10 @@ Barra fixa ............ X itens • R$ XX,XX [Ver pedido]
 - `dados.json`: sabores, preços, tamanhos, caixas, adicionais, horários e depoimentos.
 - `modelo.html`, `estilo.css`, `app.js`: textos, visual e comportamento.
 - `montar.py`: rode `python3 montar.py` depois de cada mudança. Ele escreve o cardápio no HTML e gera o `index.html` (usa a pasta `fotos/`) e o `empadao-da-anna-unico.html` (abre sozinho).
+
+## Seções escondidas por enquanto
+
+"Quem já provou" e "Antes de encomendar" estão prontas, mas escondidas. Para mostrar, troque `false` por `true` em `mostrar`, no `dados.json`, e rode `python3 montar.py`.
 
 ## O que falta preencher
 

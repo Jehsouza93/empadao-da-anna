@@ -71,6 +71,8 @@ def montar(arquivo, endereco):
         p = m[1].split(":")
         return endereco(p[1]) if p[0] == "foto" else modo(p[1], p[2]) if p[0] == "MODO" else troca[p[0]]
     pagina = le("modelo.html")
+    # Partes entre <!--se:nome--> e <!--fim--> só entram quando "mostrar" em dados.json diz true
+    pagina = re.sub(r"<!--se:(\w+)-->(.*?)<!--fim-->", lambda m: m[2] if D["mostrar"][m[1]] else "", pagina, flags=re.S)
     for _ in range(2):  # a segunda volta troca as fotos que vieram dentro do cardápio
         pagina = re.sub(r"@@([^@\n]+)@@", coloca, pagina)
     (aqui / arquivo).write_text(pagina, encoding="utf-8")

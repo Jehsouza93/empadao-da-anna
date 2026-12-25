@@ -1,6 +1,7 @@
 {
   "whats": "5511986461795",
   "whatsTexto": "(11) 98646-1795",
+  "mostrar": {"depoimentos": false, "info": false},
   "info": [
     {"titulo": "Prazo mínimo", "texto": "[Quantas horas ou dias antes]"},
     {"titulo": "Horário de atendimento", "texto": "[Dias da semana e horários]"},
