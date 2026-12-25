@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Empadão da Anna</title>
-<meta name="claude:search" content="Site de encomendas do Empadão da Anna, empadões e empadas artesanais no Jardim São Luís, Zona Sul de São Paulo. A pessoa escolhe sabor, tamanho e quantidade, preenche os dados e abre o WhatsApp com o pedido escrito. Visual verde-escuro, amarelo e creme, com fotos dos empadões. Também: cardápio online, loja, catálogo, delivery.">
+<meta name="claude:search" content="Versão de teste do site de pedidos do Empadão da Anna, empadões artesanais no Jardim São Luís. A pessoa escolhe retirar ou receber, escolhe sabores e tamanhos no cardápio, monta uma caixa com sabores misturados e envia o pedido pronto pelo WhatsApp. Visual verde-escuro, amarelo e creme. Também: cardápio online, delivery, loja.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Empadão artesanal no Jardim São Luís, Zona Sul de São Paulo. Monte seu pedido e envie pelo WhatsApp.">
+<meta name="robots" content="noindex">
 <meta property="og:title" content="Empadão da Anna">
 <meta property="og:description" content="Empadão artesanal no Jardim São Luís. Monte seu pedido e envie pelo WhatsApp.">
 <meta property="og:image" content="https://empadao-da-anna.netlify.app/fotos/compartilhar.jpg">
@@ -17,429 +18,126 @@
 <link rel="canonical" href="https://empadao-da-anna.netlify.app/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta name="theme-color" content="#123f2d">
-<link rel="icon" type="image/webp" href="@@logo@@">
+<meta name="theme-color" content="#0b281d">
+<link rel="icon" type="image/webp" href="@@foto:logo@@">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light;--verde:#123f2d;--verde-escuro:#0b281d;--verde-botao:#177245;--amarelo:#f9c238;--creme:#fff8ea;--texto:#17261f;--linha:#dccfb2;--erro:#a92a1b;
---raio:20px;--raio-campo:12px;--raio-pilula:99px;--espaco:24px;--lateral:max(5vw,16px,calc((100vw - 1200px)/2));--topo:84px;
---titulo:Anton,Impact,sans-serif;--corpo:Poppins,system-ui,sans-serif}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-[id]{scroll-margin-top:var(--topo)}
-body{margin:0;background:var(--creme);color:var(--texto);font:clamp(16px,.96rem + .15vw,17px)/1.55 var(--corpo);overflow-x:clip}
-img{display:block;max-width:100%}
-h1,h2,h3{font-family:var(--titulo);font-weight:400;line-height:1.18;margin:0;text-wrap:balance}
-h1{font-size:clamp(38px,5.6vw,68px)}h2{font-size:clamp(32px,4vw,46px)}h3{font-size:clamp(24px,2vw,27px)}
-p{margin:0}a{color:inherit}
-.band{padding:clamp(40px,6vw,80px) var(--lateral)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 26px;border:0;border-radius:var(--raio-pilula);background:var(--amarelo);color:var(--verde-escuro);font:600 17px/1.2 var(--corpo);text-decoration:none;cursor:pointer;text-align:center}
-.btn:hover{background:#ffd363}
-:focus-visible{outline:3px solid #1a7bd6;outline-offset:3px}
-header{position:sticky;top:0;z-index:5;background:var(--verde-escuro);color:var(--creme);display:flex;align-items:center;gap:var(--espaco);padding:10px var(--lateral)}
-.brand{display:flex;align-items:center;gap:12px;font:400 21px/1.2 var(--titulo);text-decoration:none;margin-right:auto}
-.brand img{flex:none;width:46px;height:46px;border-radius:50%;border:2px solid var(--amarelo)}
-header nav{display:flex;gap:22px}header nav a{text-decoration:none;padding:10px 0}header nav a:hover{color:var(--amarelo)}
-header .btn{flex:none;white-space:nowrap;min-height:44px;padding:8px 18px;font-size:15px}
-.hero{background:var(--verde);color:var(--creme);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:stretch}
-.hero>div{padding:clamp(36px,6vw,88px) clamp(20px,4vw,64px) clamp(36px,6vw,88px) var(--lateral);display:grid;gap:22px;align-content:center;justify-items:start}
-.hero p{font-size:18px;max-width:46ch}
-.hero img{width:100%;height:100%;max-height:640px;object-fit:cover;object-position:50% 75%}
-.facts{background:var(--amarelo);color:var(--verde-escuro);display:flex;flex-wrap:wrap;gap:6px 40px;justify-content:space-between;font-weight:600;padding-block:16px}
-.sub{max-width:60ch;margin-top:10px}
-.menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--espaco);margin-top:32px}
-.dish{background:#fff;border-radius:var(--raio);overflow:hidden;display:flex;flex-direction:column}
-.dish>img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
-.dish>div{flex:1;display:flex;flex-direction:column}.dish .txt{flex:1}
-.dish>div{padding:20px}
-.dish p{font-size:15px;margin:4px 0 10px}
-.size small{display:block;font-size:14px;color:#55605a}.size .preco{font-weight:600;white-space:nowrap;margin-right:4px}
-.size{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 8px;border-top:1px solid var(--linha);padding:10px 0}.size .qty{grid-column:2;grid-row:1/3}
-.size>span:first-child{flex:1;line-height:1.3}.size b{display:block;font-weight:600}
-.qty{display:flex;align-items:center;flex:none}
-.qty button{width:44px;height:44px;border:0;border-radius:50%;background:var(--verde);color:var(--creme);font:500 24px/1 var(--corpo);cursor:pointer;touch-action:manipulation}
-.qty .add{width:auto;border-radius:var(--raio-pilula);padding:0 18px;background:var(--verde);color:var(--creme);font:600 15px/1 var(--corpo)}
-.wipe{min-height:44px;padding:8px 20px;border:2px solid var(--erro);border-radius:var(--raio-pilula);background:#fff;color:var(--erro);font:600 15px/1.2 var(--corpo);cursor:pointer}
-.wipe:hover{background:var(--erro);color:#fff}#cardapio>.wipe{margin-top:16px}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:14px;background:var(--verde-escuro);color:var(--creme);border:2px solid var(--amarelo);border-radius:var(--raio-pilula);padding:6px 10px 6px 22px;white-space:nowrap}
-#undo{min-height:44px;padding:0 14px;border:0;background:none;color:var(--amarelo);font:600 16px/1 var(--corpo);cursor:pointer}
-.qty output{width:30px;text-align:center;font-weight:600}
-.order{background:var(--verde);color:var(--creme)}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"form bag" "form end";grid-template-rows:auto 1fr;gap:20px clamp(24px,4vw,56px);margin-top:28px;align-items:start}
-form{grid-area:form}.bag{grid-area:bag}.end{grid-area:end}
-form{display:grid;gap:18px}
-label,legend{font-weight:500;display:block;margin-bottom:6px;padding:0}
-input:not([type=radio]),textarea{width:100%;min-height:50px;padding:11px 14px;border:2px solid transparent;border-radius:var(--raio-campo);background:#fff;color:var(--texto);font:16px/1.5 var(--corpo)}
-textarea{min-height:84px;resize:vertical}
-[aria-invalid=true]{border-color:#ff8d78!important}
-fieldset{border:0;padding:0;margin:0}
-.opts{display:flex;flex-wrap:wrap;gap:10px}
-.opts label{margin:0;display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 18px;border:2px solid #83a596;border-radius:var(--raio-pilula);cursor:pointer}
-.opts label:has(:checked){background:var(--amarelo);border-color:var(--amarelo);color:var(--verde-escuro)}
-.opts input{accent-color:var(--verde-escuro);width:18px;height:18px;margin:0}
-.note{font-size:14px;margin-top:6px}
-.sum{background:var(--creme);color:var(--texto);border-radius:var(--raio);padding:clamp(20px,3vw,30px)}
-.sum ul{list-style:none;margin:14px 0 0;padding:0}
-.sum li{display:flex;gap:14px;justify-content:space-between;border-top:1px solid var(--linha);padding:11px 0}
-.sum li b{flex:none;white-space:nowrap;font-weight:600}
-.total{display:flex;justify-content:space-between;align-items:baseline;padding:0 0 14px;font-weight:600}.total small{display:block;font-weight:400;font-size:14px}.total small:empty{display:none}
-.total output{font:400 34px/1.2 var(--titulo)}
-#send{width:100%;min-height:58px;background:var(--verde-botao);color:#fff}#send:hover{background:#125c37}
-.sum svg{flex:none}
-#err{color:var(--erro);font-weight:600;margin-bottom:12px}#err:empty{display:none}
-.err{color:#ffb9aa;font-weight:500;font-size:15px;margin-top:6px}
-.sum li{align-items:center}.sum li>span:first-child{flex:1}
-.mini{display:flex;flex:none;gap:4px}.mini button{width:44px;height:44px;border:0;border-radius:50%;background:var(--verde);color:var(--creme);font:500 22px/1 var(--corpo);cursor:pointer;touch-action:manipulation}
-#plan{background:var(--amarelo);border-radius:var(--raio-campo);margin-top:16px;padding:16px;font-size:15px}#plan p{margin-top:6px}
-.nofoto{display:grid;place-items:center;aspect-ratio:1;background:var(--verde);color:var(--creme);font:400 24px/1.2 var(--titulo);padding:20px;text-align:center}
-.link{background:none;border:0;padding:0;min-height:44px;font:inherit;font-size:15px;text-decoration:underline;color:inherit;cursor:pointer}
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
-.about img{width:100%;height:auto;border-radius:var(--raio);aspect-ratio:1/1.05;object-fit:cover}
-.about div{display:grid;gap:16px;justify-items:start}
-dl{margin:6px 0 0;width:100%}dl div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;border-top:1px solid var(--linha);padding:12px 0}
-dt{font-weight:600}dd{margin:0}
-#como-funciona{background:#fff;padding-block:clamp(28px,4vw,48px)}
-.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--espaco);counter-reset:p}
-.steps li{counter-increment:p;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;align-content:start}.steps p{grid-column:1/-1;font-size:15px;line-height:1.45;margin:0}
-.steps li::before{content:counter(p);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--amarelo);color:var(--verde-escuro);font:400 19px/1 var(--titulo)}
-.kitchen{background:var(--verde-escuro);color:var(--creme)}
-.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--espaco);margin-top:28px}
-figure{margin:0}figure img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;border-radius:var(--raio)}figcaption{margin-top:10px}
-.tag{position:absolute;left:12px;top:12px;background:var(--amarelo);color:var(--verde-escuro);font-weight:600;font-size:14px;padding:5px 14px;border-radius:var(--raio-pilula)}
-.dish{position:relative}
-.mob{display:none;position:relative}.mob summary{display:flex;align-items:center;min-height:44px;padding:0 6px;font-weight:600;cursor:pointer;list-style:none}.mob summary::-webkit-details-marker{display:none}
-.mob nav{display:grid;position:absolute;right:0;top:52px;background:var(--creme);color:var(--texto);border-radius:var(--raio-campo);padding:8px;width:210px;box-shadow:0 10px 30px #0b281d73;gap:0}
-.mob nav a{padding:11px 14px;min-height:46px}.mob nav a:hover{color:var(--verde)}
-#again{margin:0 0 14px;width:100%;background:var(--amarelo);color:var(--verde-escuro)}
-.fest{background:var(--amarelo);color:var(--verde-escuro);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
-.fest img{width:100%;height:440px;object-fit:cover;object-position:50% 70%}
-.fest div{padding:clamp(32px,5vw,64px) var(--lateral) clamp(32px,5vw,64px) clamp(20px,4vw,64px);display:grid;gap:18px;align-content:center;justify-items:start}
-.fest p{max-width:46ch}.fest .btn{background:var(--verde);color:var(--creme)}.fest .btn:hover{background:var(--verde-escuro)}
-.faq{background:#fff}.faq>div{margin-top:24px;border-bottom:1px solid var(--linha)}
-.faq details{border-top:1px solid var(--linha)}.faq summary{cursor:pointer;font-weight:600;font-size:17px;padding:16px 40px 16px 0;min-height:56px;list-style:none;position:relative}
-.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";position:absolute;right:8px;top:10px;font:500 26px/1.4 var(--corpo)}.faq details[open] summary::after{content:"−"}
-.faq details p{padding:0 40px 20px 0;max-width:68ch}
-footer{background:var(--verde-escuro);color:var(--creme);display:flex;flex-wrap:wrap;gap:10px 32px;align-items:center;padding-block:28px!important}
-footer span:first-child{margin-right:auto}
-#bar span:nth-child(2){margin-right:auto}
-#bar{position:fixed;right:24px;bottom:24px;z-index:4;gap:14px;box-shadow:0 6px 24px #0b281d66}
-.cart{position:relative}#count{display:grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:99px;background:var(--verde-escuro);color:var(--creme);font-size:14px}
-.bag #empty{margin-top:10px}.under{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;margin-top:12px}.under>a{display:flex;align-items:center;min-height:44px;font-weight:600}
-form h3{color:var(--creme)}form .note:last-child{margin:0}
-.ask{margin-top:24px}.ask a{font-weight:600}
-#barn{display:grid;place-items:center;min-width:28px;height:28px;padding:0 7px;border-radius:99px;background:var(--verde-escuro);color:var(--creme);font-size:15px}
-@keyframes pulo{40%{transform:scale(1.25)}}
-.pulo{animation:pulo .35s ease-out}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-[hidden]{display:none!important}
-@media(max-width:1080px){.menu{grid-template-columns:repeat(2,minmax(0,1fr))}.dish>img{aspect-ratio:4/3}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){header nav{gap:16px;font-size:15px}}
-@media(max-width:760px){header>nav{display:none}.mob{display:block}header .btn{padding:8px 14px}.fest img{height:min(70vw,340px)}.hero,.cols,.about,.fest{grid-template-columns:minmax(0,1fr)}.hero img{height:min(56vw,400px);order:-1;object-position:50% 85%}.hero>div{padding:22px 20px 28px;gap:16px}.facts{display:grid;gap:2px}.cols{grid-template-areas:"bag" "form" "end";grid-template-rows:none;gap:28px}footer{padding-bottom:96px!important}.brand{font-size:19px;gap:10px}header{gap:12px}
-#bar{inset:auto 12px 12px;gap:12px}}
-@media(max-width:620px){.sum li{flex-wrap:wrap;gap:4px 14px}.sum li>span:first-child{flex:1 0 100%}.sum li b{margin-right:auto}.menu{grid-template-columns:minmax(0,1fr)}
-.menu{gap:16px;margin-top:20px}.word{display:none}.brand{white-space:nowrap;font-size:18px;gap:8px}.brand img{width:38px;height:38px}header{gap:8px}header .btn{padding:8px 12px;gap:7px}
-.dish{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:stretch}.dish>img,.dish>.nofoto{width:112px;height:100%;min-height:112px;aspect-ratio:auto}.dish>.nofoto{font-size:17px;padding:8px}
-.dish>div:not(.nofoto){display:contents}.dish .txt{padding:14px 16px;align-self:center}.dish .txt p{margin-bottom:0}.dish .sizes{grid-column:1/-1;padding:0 16px 6px}.size{grid-template-columns:minmax(0,1fr) auto auto}.size .qty{grid-column:3;grid-row:1}
-.tag{position:static;display:inline-block;margin-bottom:8px;font-size:13px;padding:3px 12px}
-.steps{gap:18px 16px}
-.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(var(--lateral)*-1);padding-inline:var(--lateral);scroll-padding-inline:var(--lateral)}.shots figure{flex:0 0 78%;scroll-snap-align:start}
-.about img{aspect-ratio:4/3;object-position:50% 25%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulo{animation:none}}
-/* No Netlify grátis há um selo no canto inferior direito: sobe os botões fixos para ele não cobrir */
-.selo-netlify #bar,.selo-netlify #toast{bottom:80px}
-.selo-netlify footer{padding-bottom:160px!important}
-@media(max-width:345px){.about dd,.about dl{min-width:0;overflow-wrap:anywhere}.about dl>div{gap:8px}.brand{font-size:15px;gap:6px}.mob summary{padding:0}.size .preco{font-size:14px}.qty .add{padding:0 12px}}
-</style>
+@@CSS@@</style>
 </head>
 <body>
+<p class="teste"><b>Site em teste: os pedidos não serão preparados.</b> O que está <mark class="ph">assim</mark> ainda falta confirmar com a Anna.</p>
 <header>
-<a class="brand" href="#inicio"><img src="@@logo@@" alt="" width="160" height="160">Empadão da Anna</a>
-<nav aria-label="Principal"><a href="#como-funciona">Como funciona</a><a href="#cardapio">Cardápio</a><a href="#quem-faz">Quem faz</a><a href="#duvidas">Dúvidas</a></nav>
-<details class="mob" id="mob"><summary>Menu</summary><nav aria-label="Menu do celular"><a href="#como-funciona">Como funciona</a><a href="#cardapio">Cardápio</a><a href="#quem-faz">Quem faz</a><a href="#duvidas">Dúvidas</a></nav></details>
-<a class="btn cart" href="#pedido"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/></svg><span class="word">Pedido</span><span id="count" aria-label="itens">0</span></a>
+<a class="marca" href="#inicio"><img src="@@foto:logo@@" alt="" width="160" height="160">Empadão da Anna</a>
+<nav aria-label="Principal"><a href="#cardapio">Cardápio</a><a href="#info">Prazos e entrega</a><a href="#quem-faz">Quem faz</a><a href="#duvidas">Dúvidas</a></nav>
+<a class="btn" href="#pedido">@@SACOLA@@<span class="palavra">Pedido</span><span class="num" id="num" aria-label="itens">0</span></a>
 </header>
 <main id="inicio">
-<section class="hero">
+<section class="abertura">
 <div><h1>Empadão caseiro, feito à mão no Jardim São Luís</h1>
-<p>Massa dourada e recheio caprichado. Escolha os sabores e envie o pedido direto para o WhatsApp da Anna.</p>
+<p>Massa dourada e recheio caprichado. Monte do seu jeito e envie direto para o WhatsApp da Anna.</p>
 <a class="btn" href="#cardapio">Montar meu pedido</a></div>
-<img src="@@hero@@" fetchpriority="high" width="760" height="883" alt="Três empadões dourados em formas de alumínio">
+<img src="@@foto:hero@@" fetchpriority="high" width="760" height="883" alt="Três empadões dourados em formas de alumínio">
 </section>
-<div class="band facts"><span>Individual a partir de R$ 18,00</span><span>Retirada ou entrega por aplicativo</span><span>Pix, crédito e débito</span></div>
-<section class="band" id="como-funciona">
+<section class="faixa" id="como-funciona">
 <h2>Como funciona</h2>
-<ol class="steps">
-<li><h3>Escolha</h3><p>Sabores e tamanhos no cardápio.</p></li>
-<li><h3>Preencha</h3><p>Seu nome, telefone e como quer receber.</p></li>
+<ol class="passos">
+<li><h3>Escolha</h3><p>Retirada ou entrega, e os sabores no cardápio.</p></li>
+<li><h3>Preencha</h3><p>Seus dados, o dia e o horário.</p></li>
 <li><h3>Envie</h3><p>O pedido já vai escrito no WhatsApp.</p></li>
 <li><h3>Combine</h3><p>A Anna confirma horário e pagamento.</p></li>
 </ol>
 </section>
-<section class="band" id="cardapio">
-<h2>Cardápio</h2>
+<section class="faixa" id="cardapio">
+@@MODO:a:Como você quer seu pedido hoje?@@
+<div class="volta" id="volta" hidden><span><b>Que bom ter você de volta!</b><span id="volta-itens"></span></span><button class="btn repetir" type="button">Repetir meu último pedido</button></div>
+<h2 style="margin-top:36px">Cardápio</h2>
 <p class="sub">Toque em Adicionar no tamanho que quiser. Pode misturar sabores.</p>
-<button class="wipe" type="button" hidden>Limpar pedido</button>
-<div class="menu" id="menu"></div>
-<noscript><p class="sub">Para montar o pedido aqui, ative o JavaScript. Ou peça direto pelo WhatsApp: <a href="https://wa.me/5511968829808">(11) 96882-9808</a>.</p></noscript>
+@@CARDAPIO@@
+<noscript><p class="sub">Para montar o pedido aqui, ative o JavaScript. Ou peça direto pelo WhatsApp: <a href="https://wa.me/@@WHATS@@">@@WHATSTEXTO@@</a>.</p></noscript>
 </section>
-<section class="band order" id="pedido">
+<section class="faixa" id="pedido">
 <h2>Seu pedido</h2>
-<div class="cols">
-<div class="sum bag">
-<h3>Itens</h3>
-<p id="empty">Seu pedido está vazio. <a id="ir" href="#cardapio">Escolha os sabores no cardápio</a>.</p>
-<button class="btn" id="again" type="button" hidden>Repetir meu último pedido</button>
-<ul id="items"></ul>
-<div class="under"><a href="#cardapio" id="mais" hidden>Adicionar mais itens</a><button class="wipe" type="button" hidden>Limpar pedido</button></div>
+<div class="colunas">
+<div class="caixa itens">
+<h3>Sua caixinha</h3>
+<div class="vazio" id="vazio"><p>Sua caixinha ainda está vazia. Que tal começar por um de frango?</p>
+<button class="btn" type="button" id="comecar" data-add="frango:ind">Quero um de frango</button>
+<button class="link repetir" type="button" id="repetir2">Repetir meu último pedido</button></div>
+<ul id="itens"></ul>
+<div class="rodape" id="rodape" hidden><button class="link limpar" type="button" id="limpar">Limpar pedido</button><a class="link" style="display:flex;align-items:center" href="#cat-empadoes">Adicionar mais itens</a></div>
 </div>
 <form id="form" novalidate>
-<h3>Seus dados</h3>
-<div><label for="nome">Seu nome</label><input id="nome" autocomplete="name" maxlength="80"></div>
-<div><label for="fone">Seu telefone com DDD</label><input id="fone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(11) 90000-0000"></div>
-<fieldset><legend>Como quer receber?</legend><div class="opts">
-<label><input type="radio" name="modo" id="m-ret" value="Retirada no local" checked>Retirar no local</label>
-<label><input type="radio" name="modo" id="m-ent" value="Entrega por aplicativo">Entrega por aplicativo</label></div>
-<p class="note" id="modonote"></p></fieldset>
-<div id="endbox" hidden><label for="end">Endereço de entrega</label><textarea id="end" autocomplete="street-address" maxlength="300" placeholder="Rua, número, complemento e bairro"></textarea></div>
-<div><label for="data">Para que dia? (opcional)</label><input id="data" type="date"></div>
-<fieldset><legend>Forma de pagamento</legend><div class="opts">
-<label><input type="radio" name="pag" id="p-pix" value="Pix" checked>Pix</label>
-<label><input type="radio" name="pag" id="p-cre" value="Cartão de crédito">Crédito</label>
-<label><input type="radio" name="pag" id="p-deb" value="Cartão de débito">Débito</label></div></fieldset>
-<div><label for="obs">Observações (opcional)</label><textarea id="obs" maxlength="400" placeholder="Horário, troco, ponto de referência"></textarea></div>
-<p class="note">Seus dados ficam só neste aparelho e vão na mensagem para a Anna.</p>
+@@MODO:b:Retirada ou entrega@@
+<div class="campo"><label for="nome">Seu nome</label><input id="nome" autocomplete="name" maxlength="80"></div>
+<div class="campo"><label for="fone">Seu telefone com DDD</label><input id="fone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(11) 90000-0000"></div>
+<fieldset class="campo quando"><legend>Para que dia e horário?</legend><div class="dupla">
+<div><label for="data">Dia</label><input id="data" type="date"></div>
+<div><label for="hora">Horário</label><input id="hora" type="time"></div></div>
+<p class="nota">Prazo mínimo: @@PRAZO@@</p></fieldset>
+<div class="campo"><label for="pag">Forma de pagamento</label><select id="pag"><option value="">Selecione</option><option>Pix</option><option>Cartão de crédito</option><option>Cartão de débito</option></select></div>
+<div class="campo"><label for="obs">Observações (opcional)</label><textarea id="obs" maxlength="400" placeholder="Troco, ponto de referência"></textarea></div>
+<p class="nota" style="margin:0">Seus dados ficam só neste aparelho e vão na mensagem para a Anna.</p>
 </form>
-<div class="sum end">
-<div class="total"><span>Total <small id="taxa"></small></span><output id="total"></output></div>
-<p id="err" role="alert"></p>
-<a class="btn" id="send" target="_blank" rel="noopener" href="#pedido"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.6z"/><path d="M8.5 8.5c0 4 3 7 7 7l.8-2-2.3-1-1 1c-1.200-.5-2-1.300-2.500-2.500l1-1-1-2.300z"/></svg>Enviar pelo WhatsApp</a>
-<p class="note">O WhatsApp abre com o pedido escrito. Confira e toque em enviar.</p>
-<div id="plan" role="status" hidden><h3>Falta só um passo</h3><p>Toque em enviar na conversa do WhatsApp. A Anna responde por lá para confirmar.</p>
-<p>O WhatsApp não abriu? Copie o pedido e envie para <b id="num" style="white-space:nowrap"></b>.</p>
-<button class="link" id="copy" type="button">Copiar pedido</button><textarea id="txt" readonly hidden aria-label="Texto do pedido"></textarea></div>
+<div class="caixa fecho">
+<div class="total"><span>Total <small id="ressalva"></small></span><output id="total">R$ 0,00</output></div>
+<div id="faltou" role="alert" hidden><b>Falta pouco! Complete:</b><ul></ul></div>
+<a class="btn" id="enviar" target="_blank" rel="noopener" href="#pedido"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.6z"/><path d="M8.5 8.5c0 4 3 7 7 7l.8-2-2.3-1-1 1c-1.2-.5-2-1.3-2.5-2.5l1-1-1-2.3z"/></svg>Enviar pelo WhatsApp</a>
+<p class="nota">O WhatsApp abre com o pedido escrito. Confira e toque em enviar.</p>
+<div id="passo" role="status" hidden><h3>Falta só um passo</h3><p>Toque em enviar na conversa do WhatsApp. A Anna responde por lá para confirmar.</p>
+<p>O WhatsApp não abriu? Copie o pedido e envie para <b style="white-space:nowrap">@@WHATSTEXTO@@</b>.</p>
+<button class="link" id="copiar" type="button">Copiar pedido</button><textarea id="txt" readonly hidden aria-label="Texto do pedido"></textarea></div>
 </div>
 </div>
 </section>
-<section class="band kitchen" id="cozinha">
-<h2>Da panela ao forno</h2>
-<div class="shots">
-<figure><img src="@@g-recheio@@" alt="Recheios de frango e carne seca em potes ao lado da massa" width="560" height="448" loading="lazy" decoding="async"><figcaption>Recheios preparados na hora</figcaption></figure>
-<figure><img src="@@g-forno@@" alt="Empadões assando no forno, alguns com um coração marcado na massa" width="560" height="448" loading="lazy" decoding="async"><figcaption>No forno, com um coração na massa</figcaption></figure>
-<figure><img src="@@g-pronto@@" alt="Empadas individuais douradas sobre uma tábua de madeira" width="560" height="448" loading="lazy" decoding="async"><figcaption>Dourados e prontos para a encomenda</figcaption></figure>
-</div>
+<section class="faixa" id="info">
+<h2>Antes de encomendar</h2>
+<dl class="info">@@INFO@@</dl>
 </section>
-<section class="band about" id="quem-faz">
-<img src="@@anna@@" loading="lazy" decoding="async" width="640" height="737" alt="Anna sorrindo atrás de caixas de encomendas do Empadão da Anna">
+<section class="faixa fala" id="depoimentos">
+<h2>Quem já provou</h2>
+<div class="falas">@@DEPOIMENTOS@@</div>
+</section>
+<section class="faixa quem" id="quem-faz">
+<img src="@@foto:anna@@" loading="lazy" decoding="async" width="640" height="737" alt="Anna sorrindo atrás de caixas de encomendas do Empadão da Anna">
 <div><h2>Quem faz é a Anna</h2>
 <p>A produção é artesanal, do preparo dos recheios ao forno. Cada caixinha que sai leva carinho, dedicação e um sonho que cresce a cada encomenda.</p>
-<dl><div><dt>Onde fica</dt><dd>Jardim São Luís, Zona Sul de São Paulo</dd></div>
-<div><dt>WhatsApp</dt><dd><a class="wa" target="_blank" rel="noopener" href="#pedido"></a></dd></div>
-<div><dt>Instagram</dt><dd><a target="_blank" rel="noopener" href="https://www.instagram.com/empadaodaaanna/">@empadaodaaanna</a></dd></div></dl>
+<p>Acompanhe no Instagram: <a target="_blank" rel="noopener" href="https://www.instagram.com/empadaodaaanna/">@empadaodaaanna</a></p></div>
+</section>
+<section class="faixa fotos" id="cozinha">
+<h2>Da panela ao forno</h2>
+<div class="tira">
+<figure><img src="@@foto:g-recheio@@" alt="Recheios de frango e carne seca em potes ao lado da massa" width="560" height="448" loading="lazy" decoding="async"><figcaption>Recheios preparados na hora</figcaption></figure>
+<figure><img src="@@foto:g-forno@@" alt="Empadões assando no forno, alguns com um coração marcado na massa" width="560" height="448" loading="lazy" decoding="async"><figcaption>No forno, com um coração na massa</figcaption></figure>
+<figure><img src="@@foto:g-pronto@@" alt="Empadas individuais douradas sobre uma tábua de madeira" width="560" height="448" loading="lazy" decoding="async"><figcaption>Dourados e prontos para a encomenda</figcaption></figure>
 </div>
 </section>
-<section class="fest" id="festas">
-<img src="@@caixas@@" alt="Quatro caixas cheias de empadas individuais prontas para entrega" width="640" height="853" loading="lazy" decoding="async">
-<div><h2>Encomenda para festa ou empresa?</h2>
-<p>Conte para a Anna a data, a quantidade e os sabores. Ela responde com o que dá para preparar.</p>
-<a class="btn" id="grande" target="_blank" rel="noopener" href="#pedido">Combinar encomenda</a></div>
-</section>
-<section class="band faq" id="duvidas">
-<h2>Dúvidas</h2>
-<div>
+<section class="faixa faq" id="duvidas">
+<h2 style="margin-bottom:14px">Dúvidas</h2>
 <details><summary>Como sei que meu pedido foi aceito?</summary><p>O site só escreve a mensagem. O pedido vale depois que você envia no WhatsApp e a Anna confirma na conversa.</p></details>
 <details><summary>Como recebo meu pedido?</summary><p>Você pode retirar no local, no Jardim São Luís, ou pedir a entrega por aplicativo. O endereço de retirada e a taxa de entrega são combinados pelo WhatsApp.</p></details>
 <details><summary>Quais são as formas de pagamento?</summary><p>Pix, cartão de crédito e cartão de débito. O pagamento não é feito no site: você combina com a Anna.</p></details>
 <details><summary>Posso encomendar para outro dia?</summary><p>Sim. Informe a data no pedido, e a Anna confirma se consegue preparar para esse dia.</p></details>
-</div>
-<p class="ask">Ainda com dúvida? <a class="falar" target="_blank" rel="noopener" href="#pedido">Pergunte para a Anna no WhatsApp</a></p>
+<p class="sub">Ainda com dúvida? <a target="_blank" rel="noopener" href="@@LINKDUVIDA@@">Pergunte para a Anna no WhatsApp</a></p>
 </section>
 </main>
-<footer class="band"><span>Empadão da Anna</span><a href="#cardapio">Cardápio</a><a target="_blank" rel="noopener" href="https://www.instagram.com/empadaodaaanna/">Instagram</a><a class="wa" target="_blank" rel="noopener" href="#pedido"></a></footer>
-<p class="sr" id="aviso" role="status"></p>
-<div id="toast" role="status" hidden><span>Pedido limpo.</span><button id="undo" type="button">Desfazer</button></div>
-<a class="btn" id="bar" href="#pedido" hidden><span id="barn"></span><span>Ver pedido</span><span id="bartotal"></span></a>
+<footer class="fim"><span>Empadão da Anna</span><a href="#cardapio">Cardápio</a><a target="_blank" rel="noopener" href="https://www.instagram.com/empadaodaaanna/">Instagram</a><a target="_blank" rel="noopener" href="https://wa.me/@@WHATS@@">@@WHATSTEXTO@@</a></footer>
+
+<div id="barra" hidden><span id="barra-txt"></span><a class="btn" href="#pedido">Ver pedido</a></div>
+<div id="aviso" role="status" hidden><span></span><button class="link" type="button" id="desfazer">Desfazer</button></div>
+
+<dialog id="tela" aria-labelledby="tela-nome">
+<div class="topo"><span>Personalize seu pedido</span><button class="fechar" type="button" id="fechar" aria-label="Fechar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div class="corpo">
+<div class="produto"><img id="tela-foto" alt="" width="256" height="280"><div><h2 id="tela-nome"></h2><p id="tela-desc"></p></div></div>
+<div id="etapas"></div>
+</div>
+<div class="barra-modal"><span class="mais-menos"><button type="button" id="menos" aria-label="Diminuir quantidade">−</button><output id="qtd" aria-label="Quantidade">1</output><button type="button" id="mais" aria-label="Aumentar quantidade">+</button></span><button class="btn" type="button" id="por"></button></div>
+</dialog>
+
+<script type="application/json" id="dados">@@DADOS@@</script>
 <script>
-@@CARDAPIO@@</script>
-<script>
-@@FOTOS@@
-</script>
-<script>
-{
-const {WHATS, WHATS_TEXTO, TAMANHOS, DETALHES, SABORES} = CARDAPIO;
-const $ = i => document.getElementById(i), KEY = 'empadao-pedido', FIELDS = ['nome','fone','end','data','obs'];
-const brl = n => 'R$ ' + n.toFixed(2).replace('.', ',');
-const now = new Date(), today = [now.getFullYear(), String(now.getMonth()+1).padStart(2,'0'), String(now.getDate()).padStart(2,'0')].join('-');
-let cart = {};
-const picked = n => document.querySelector(`input[name=${n}]:checked`);
-const lines = () => SABORES.flatMap(s => s.precos.map((p,i) => ({k:s.id+'-'+i, nome:s.nome, tam:TAMANHOS[i], q:cart[s.id+'-'+i]||0, p}))).filter(l => l.q);
-
-// Se uma foto falhar, mostra o nome no lugar dela
-const semFoto = i => { const d = document.createElement('div'); d.className = 'nofoto'; d.textContent = i.closest('.dish')?.querySelector('h3').textContent || 'Empadão da Anna'; i.replaceWith(d); };
-document.addEventListener('error', e => { if (e.target.tagName === 'IMG' && e.target.closest('.dish,.hero,.about,.fest')) semFoto(e.target); }, true);
-
-$('menu').innerHTML = SABORES.map(s => `<article class="dish" id="sabor-${s.id}">
-  <img src="${FOTOS[s.id]}" alt="${s.alt}" width="${s.largura}" height="${s.altura}" fetchpriority="low" decoding="async">
-  <div><div class="txt">${s.selo ? `<span class="tag">${s.selo}</span>` : ''}<h3>${s.nome}</h3><p>${s.desc}</p></div>
-  <div class="sizes">${s.precos.map((p,i) => {
-    const k = s.id+'-'+i, t = `${s.nome}, ${TAMANHOS[i]}`;
-    return `<div class="size"><span><b>${TAMANHOS[i]}</b>${DETALHES[i] ? `<small>${DETALHES[i]}</small>` : ''}</span><span class="preco">${brl(p)}</span><span class="qty">
-      <button type="button" data-k="${k}" data-d="-1" aria-label="Tirar um: ${t}">−</button>
-      <output id="q-${k}" aria-label="Quantidade: ${t}">0</output>
-      <button type="button" data-k="${k}" data-d="1"></button></span></div>`;
-  }).join('')}</div></div></article>`).join('');
-
-// Dados para buscadores, gerados do mesmo cardápio
-const ld = document.createElement('script');
-ld.type = 'application/ld+json';
-ld.textContent = JSON.stringify({'@context':'https://schema.org','@type':'FoodEstablishment',name:'Empadão da Anna',
-  description:'Empadões e empadas artesanais por encomenda no Jardim São Luís, Zona Sul de São Paulo.',
-  url:'https://empadao-da-anna.netlify.app/', image:'https://empadao-da-anna.netlify.app/fotos/compartilhar.jpg', telephone:'+'+WHATS, servesCuisine:'Brasileira', currenciesAccepted:'BRL', paymentAccepted:'Pix, cartão de crédito, cartão de débito',
-  address:{'@type':'PostalAddress',addressLocality:'São Paulo',addressRegion:'SP',addressCountry:'BR'},
-  sameAs:['https://www.instagram.com/empadaodaaanna/'],
-  hasMenu:{'@type':'Menu',name:'Cardápio',hasMenuItem:SABORES.map(s => ({'@type':'MenuItem',name:s.nome,description:s.desc,
-    offers:s.precos.map((p,i) => ({'@type':'Offer',name:TAMANHOS[i],price:p.toFixed(2),priceCurrency:'BRL'}))}))}});
-document.head.append(ld);
-
-const LINHA = '------------------------------', dois = n => String(n).padStart(2,'0');
-const message = () => {
-  const L = lines(), d = $('data').value, ent = picked('modo').id === 'm-ent', obs = $('obs').value.trim(), h = new Date();
-  const dia = [dois(h.getDate()), dois(h.getMonth()+1)], hora = [dois(h.getHours()), dois(h.getMinutes()), dois(h.getSeconds())];
-  const total = brl(L.reduce((a,l) => a+l.q*l.p, 0));
-  return [`*Pedido Empadão da Anna: ${dia.join('')}-${hora.join('')}*`,
-    `Feito em ${dia.join('/')}/${h.getFullYear()} às ${hora.slice(0,2).join(':')}`,
-    LINHA,
-    `*Nome:* ${$('nome').value.trim()}`,
-    `*Fone:* ${$('fone').value.trim()}`,
-    `*Tipo:* ${picked('modo').value}`,
-    ent && `*Endereço:* ${$('end').value.trim()}`,
-    d && `*Para o dia:* ${d.split('-').reverse().join('/')}`,
-    LINHA,
-    ...L.map(l => `➡️ ${l.q}x ${l.nome} (${l.tam}) ${brl(l.q*l.p)}`),
-    obs && `*Observações:* ${obs}`,
-    LINHA,
-    `Itens (${L.reduce((a,l) => a+l.q, 0)}): ${total}`,
-    ent && 'Entrega: a combinar',
-    `*TOTAL: ${total}*` + (ent ? ' + entrega' : ''),
-    LINHA,
-    `*Pagamento:* ${picked('pag').value} (a pagar)`].filter(Boolean).join('\n');
-};
-const state = () => ({cart, f:Object.fromEntries(FIELDS.map(i => [i,$(i).value])), modo:picked('modo').id, pag:picked('pag').id});
-const problems = () => {
-  const p = [], ent = picked('modo').id === 'm-ent', d = $('data').value;
-  if (!lines().length) p.push(['ir','','um item do cardápio']);
-  if (!$('nome').value.trim()) p.push(['nome','Escreva seu nome.','seu nome']);
-  if (!/^\d{10,13}$/.test($('fone').value.replace(/\D/g,''))) p.push(['fone','Escreva seu telefone com DDD, como (11) 90000-0000.','seu telefone com DDD']);
-  if (ent && !$('end').value.trim()) p.push(['end','Escreva o endereço de entrega.','o endereço de entrega']);
-  if (d && d < today) p.push(['data','Escolha um dia a partir de hoje.','um dia a partir de hoje']);
-  return p;
-};
-let tried = false;
-const showErrors = so => {
-  document.querySelectorAll('.err').forEach(e => e.remove());
-  document.querySelectorAll('[aria-invalid]').forEach(e => { e.removeAttribute('aria-invalid'); e.removeAttribute('aria-describedby'); });
-  const p = tried ? problems().filter(x => !so || so.includes(x[0])) : [];
-  p.filter(x => x[1]).forEach(([id, msg]) => {
-    const e = document.createElement('p');
-    e.className = 'err'; e.id = 'e-'+id; e.textContent = msg;
-    $(id).after(e); $(id).setAttribute('aria-invalid','true'); $(id).setAttribute('aria-describedby', e.id);
-  });
-  $('err').textContent = p.length && !so ? 'Falta informar: ' + p.map(x => x[2]).join(', ') + '.' : '';
-};
-
-const LAST = 'empadao-ultimo';
-const last = () => { try { const s = JSON.parse(localStorage.getItem(LAST)); return s && s.cart && SABORES.some(x => x.precos.some((_,i) => s.cart[x.id+'-'+i] > 0)) ? s : null; } catch { return null; } };
-const link = () => `https://wa.me/${WHATS}?text=${encodeURIComponent(message())}`;
-const update = () => {
-  const L = lines(), n = L.reduce((a,l) => a+l.q, 0), t = brl(L.reduce((a,l) => a+l.q*l.p, 0));
-  document.querySelectorAll('[data-d="1"]').forEach(b => {
-    const k = b.dataset.k, q = cart[k]||0, out = $('q-'+k), [id, i] = k.split('-');
-    out.textContent = q; out.hidden = out.previousElementSibling.hidden = !q;
-    b.textContent = q ? '+' : 'Adicionar'; b.classList.toggle('add', !q);
-    b.setAttribute('aria-label', `${q ? 'Colocar mais um' : 'Adicionar'}: ${SABORES.find(s => s.id === id).nome}, ${TAMANHOS[i]}`);
-  });
-  $('items').innerHTML = L.map(l => `<li><span>${l.q}x ${l.nome}, ${l.tam}</span><b>${brl(l.q*l.p)}</b><span class="mini"><button type="button" id="m-${l.k}" data-m="${l.k}" data-v="-1" aria-label="Tirar um: ${l.nome}, ${l.tam}">−</button><button type="button" id="a-${l.k}" data-m="${l.k}" data-v="1" aria-label="Colocar mais um: ${l.nome}, ${l.tam}">+</button></span></li>`).join('');
-  $('count').textContent = $('barn').textContent = n; $('mais').hidden = !n; $('taxa').textContent = n && picked('modo').id === 'm-ent' ? 'sem a entrega' : ''; $('total').textContent = $('bartotal').textContent = t;
-  $('empty').hidden = n > 0; $('again').hidden = n > 0 || !last(); $('bar').hidden = !n; document.querySelectorAll('.wipe').forEach(b => b.hidden = !n);
-  if (n) $('toast').hidden = true;
-  const ent = picked('modo').id === 'm-ent';
-  $('endbox').hidden = !ent;
-  $('modonote').textContent = ent ? 'A taxa de entrega é combinada pelo WhatsApp.' : 'O endereço e o horário são combinados pelo WhatsApp.';
-  $('send').href = problems().length ? '#pedido' : link();
-  $('plan').hidden = true;
-  showErrors();
-  try { localStorage.setItem(KEY, JSON.stringify(state())); } catch {}
-  try { window.claude?.hot?.snapshot(state); } catch {}
-};
-const fill = s => {
-  SABORES.forEach(x => x.precos.forEach((_,i) => { const k = x.id+'-'+i, q = Math.floor(Number(s.cart?.[k])); if (q > 0) cart[k] = Math.min(q,99); }));
-  FIELDS.forEach(i => { if (typeof s.f?.[i] === 'string') $(i).value = s.f[i]; });
-  if ($('data').value < today) $('data').value = '';
-  for (const id of [s.modo, s.pag]) if (['m-ret','m-ent','p-pix','p-cre','p-deb'].includes(id)) $(id).checked = true;
-};
-const load = s => {
-  if (!s || !s.f) try { s = JSON.parse(localStorage.getItem(KEY)); } catch {}
-  if (s) fill(s);
-  update();
-};
-const add = (k, v) => {
-  const [id, i] = k.split('-');
-  if (v > 0) for (const x of ['count','barn']) { $(x).classList.remove('pulo'); void $(x).offsetWidth; $(x).classList.add('pulo'); }
-  cart[k] = Math.max(0, Math.min(99, (cart[k]||0) + v)); update();
-  $('aviso').textContent = `${SABORES.find(s => s.id === id).nome}, ${TAMANHOS[i]}: ${cart[k]} no pedido. Total ${$('total').textContent}.`;
-};
-$('menu').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; add(b.dataset.k, +b.dataset.d); if (b.hidden) b.parentElement.querySelector('[data-d="1"]').focus(); });
-$('items').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; const id = b.id; add(b.dataset.m, +b.dataset.v); ($(id) || $('ir')).focus({preventScroll:true}); });
-$('fone').addEventListener('input', () => {
-  const c = $('fone'), d = c.value.replace(/\D/g,'');
-  if (c.selectionStart !== c.value.length || d.length > 11 || d.length < 3) return;
-  const m = d.length > 10 ? 7 : 6;
-  c.value = `(${d.slice(0,2)}) ${d.slice(2,m)}` + (d.length > m ? '-' + d.slice(m) : '');
-});
-$('form').addEventListener('input', update);
-$('again').addEventListener('click', () => { const s = last(); if (s) { fill({...s, f:{...s.f, data:''}}); update(); $('send').focus(); } });
-$('form').addEventListener('submit', e => e.preventDefault());
-$('fone').addEventListener('blur', () => { if ($('fone').value && problems().some(p => p[0] === 'fone')) { const t = tried; tried = true; showErrors(['fone']); tried = t; } });
-// Limpar esvazia só os itens; nome, telefone e endereço ficam. Dá para desfazer por 8 segundos.
-let antes = {}, relogio;
-document.querySelectorAll('.wipe').forEach(b => b.addEventListener('click', () => {
-  antes = cart; cart = {}; tried = false; update();
-  $('toast').hidden = false; $('undo').focus({preventScroll:true});
-  clearTimeout(relogio); relogio = setTimeout(() => { $('toast').hidden = true; }, 8000);
-}));
-$('undo').addEventListener('click', () => { cart = antes; clearTimeout(relogio); update(); $('send').focus({preventScroll:true}); });
-// O botão é um link comum: o navegador abre o WhatsApp sem depender de pop-up.
-$('send').addEventListener('click', e => {
-  const p = problems();
-  if (p.length) { e.preventDefault(); tried = true; showErrors(); $(p[0][0]).focus(); return; }
-  $('send').href = link();
-  try { localStorage.setItem(LAST, JSON.stringify(state())); } catch {}
-  $('num').textContent = WHATS_TEXTO; setTimeout(() => $('plan').scrollIntoView({block:'nearest'}), 300); $('txt').hidden = true; $('plan').hidden = false; $('copy').textContent = 'Copiar pedido';
-});
-$('copy').addEventListener('click', async () => {
-  const t = message();
-  try { await navigator.clipboard.writeText(t); $('copy').textContent = 'Pedido copiado'; }
-  catch { $('txt').value = t; $('txt').hidden = false; $('txt').focus(); $('txt').select(); }
-});
-document.addEventListener('click', e => { if (!e.target.closest('#mob')) $('mob').open = false; });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') $('mob').open = false; });
-// Links internos: rola até a seção mesmo quando a página está dentro de outra
-document.addEventListener('click', e => {
-  const a = e.target.closest('a[href^="#"]');
-  if (!a || a.id === 'send' || e.defaultPrevented) return;
-  const alvo = $(a.getAttribute('href').slice(1));
-  if (alvo) { e.preventDefault(); $('mob').open = false; alvo.scrollIntoView(); }
-});
-document.querySelectorAll('.wa').forEach(a => { a.href = `https://wa.me/${WHATS}`; a.textContent = WHATS_TEXTO; });
-document.querySelector('.falar').href = `https://wa.me/${WHATS}?text=${encodeURIComponent('Olá, Anna! Vi o site e tenho uma dúvida: ')}`;
-$('grande').href = `https://wa.me/${WHATS}?text=${encodeURIComponent('Olá, Anna! Quero fazer uma encomenda grande.\n\nData:\nQuantidade:\nSabores:')}`;
-$('data').min = today;
-if (location.hostname.endsWith('.netlify.app')) document.documentElement.classList.add('selo-netlify');
-const io = new IntersectionObserver(([e]) => { $('bar').style.visibility = e.isIntersecting ? 'hidden' : ''; });
-io.observe($('pedido'));
-update.ready = window.claude?.hot?.ready ? window.claude.hot.ready(load) : load(window.claude?.hot?.data);
-}
-</script>
+@@JS@@</script>
 </body>
 </html>

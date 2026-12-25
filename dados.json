@@ -1,0 +1,33 @@
+{
+  "whats": "5511986461795",
+  "whatsTexto": "(11) 98646-1795",
+  "info": [
+    {"titulo": "Prazo mínimo", "texto": "[Quantas horas ou dias antes]"},
+    {"titulo": "Horário de atendimento", "texto": "[Dias da semana e horários]"},
+    {"titulo": "Entrega por aplicativo", "texto": "[Bairros atendidos]. A taxa é combinada pelo WhatsApp."},
+    {"titulo": "Retirada", "texto": "Jardim São Luís, Zona Sul. O endereço exato vai na confirmação."}
+  ],
+  "tamanhos": [
+    {"id": "ind", "nome": "Individual", "rende": "1 unidade"},
+    {"id": "m", "nome": "500 ml", "rende": "Para dividir"},
+    {"id": "g", "nome": "1,5 litro", "rende": "O maior"}
+  ],
+  "sabores": [
+    {"id": "frango", "nome": "Frango com Catupiry", "produto": "Empadão de frango com Catupiry", "desc": "Frango cremoso com Catupiry.", "precos": {"ind": 18, "m": 25, "g": 115}, "foto": "frango", "alt": "Recheio de frango desfiado cremoso com milho"},
+    {"id": "palmito", "nome": "Palmito", "produto": "Empadão de palmito", "desc": "Recheio de palmito.", "precos": {"ind": 18, "m": 25, "g": 115}, "foto": "palmito", "alt": "Recheio cremoso claro em um pote"},
+    {"id": "seca", "nome": "Carne seca", "produto": "Empadão de carne seca", "selo": "Queridinha dos clientes", "desc": "Carne seca desfiada, no ponto certo.", "precos": {"ind": 22, "m": 29, "g": 119}, "foto": "seca", "alt": "Carne seca desfiada na frigideira"},
+    {"id": "maluca", "nome": "Carne maluca", "produto": "Empadão de carne maluca", "desc": "Recheio de carne maluca.", "precos": {"ind": 22, "m": 29, "g": 119}, "foto": "maluca", "alt": "Empadas douradas sobre uma tábua de madeira"}
+  ],
+  "caixas": [
+    {"id": "caixa4", "selo": "[Lançamento]", "nome": "Caixa com 4 empadas", "quantidade": 4, "preco": null, "rende": "4 individuais • [serve quantas pessoas]", "desc": "Você escolhe os sabores, pode misturar.", "foto": "caixas", "alt": "Caixas cheias de empadas individuais"}
+  ],
+  "adicionais": [
+    {"id": "presente", "nome": "Embalagem para presente", "preco": null},
+    {"id": "extra1", "nome": "[Nome do adicional]", "preco": null}
+  ],
+  "depoimentos": [
+    {"texto": "[Depoimento curto de cliente, com autorização]", "nome": "[Nome e bairro]"},
+    {"texto": "[Depoimento curto de cliente, com autorização]", "nome": "[Nome e bairro]"},
+    {"texto": "[Depoimento curto de cliente, com autorização]", "nome": "[Nome e bairro]"}
+  ]
+}
