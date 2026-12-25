@@ -87,7 +87,8 @@ header .btn{min-height:44px;padding:8px 14px;font-size:15px}
 .modos label:has(:checked){border-color:var(--amarelo);background:var(--amarelo-claro);box-shadow:0 0 0 2px var(--amarelo)}
 .modos label:has(:checked) .ok{background:var(--amarelo);border-color:var(--amarelo);color:var(--verde-escuro)}
 .modos label:has(:focus-visible){outline:3px solid #1a7bd6;outline-offset:4px}
-.modo .extra{max-width:560px;margin-top:14px}
+.modo .extra{max-width:560px;margin-top:18px}
+.endereco{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}.endereco .cep,.endereco .larga{grid-column:1/-1}.cep input{max-width:200px}
 
 /* Voltou para pedir de novo */
 .volta{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:var(--amarelo-claro);border-radius:var(--raio);padding:18px 20px;margin-top:24px}
@@ -141,11 +142,12 @@ header .btn{min-height:44px;padding:8px 14px;font-size:15px}
 .mais-menos button:hover{background:var(--verde-escuro)}
 .mais-menos button:disabled{border-color:var(--linha);color:#6f7269;background:none;cursor:default}
 .mais-menos output{min-width:32px;text-align:center;font-weight:600}
-.rodape{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;border-top:1px solid var(--linha);margin-top:4px;padding-top:8px}
-.limpar{color:var(--erro)}
+.rodape{align-items:center;display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;border-top:1px solid var(--linha);margin-top:4px;padding-top:8px}
+.limpar{min-height:44px;padding:8px 20px;border:2px solid var(--erro);border-radius:99px;background:#fff;color:var(--erro);font-weight:600;font-size:15px}
+.limpar:hover{background:var(--erro);color:#fff}#cardapio>.limpar{margin-top:14px}
+.receber{font-size:15px;margin-bottom:14px;overflow-wrap:anywhere}.receber a{font-weight:600}
 form{display:grid;gap:20px}
-form .modo legend{font-size:21px}
-.campo>label,.quando legend{font-weight:500;display:block;margin-bottom:6px;padding:0}
+.endereco .campo{align-self:start}.campo>label,.quando legend{font-weight:500;display:block;margin-bottom:6px;padding:0}
 input:not([type=radio],[type=checkbox]),textarea,select{width:100%;min-height:50px;padding:11px 14px;border:2px solid var(--linha);border-radius:var(--raio-campo);background:#fff;color:var(--texto);font:16px/1.5 var(--corpo)}
 textarea{min-height:84px;resize:vertical}
 .quando{border:0;padding:0;margin:0}.dupla{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:start}.dupla label{display:block;font-size:14px;margin-bottom:4px}
@@ -237,7 +239,7 @@ header nav{display:flex}.marca{font-size:21px}
 <p class="teste"><b>Site em teste: os pedidos não serão preparados.</b> O que está <mark class="ph">assim</mark> ainda falta confirmar com a Anna.</p>
 <header>
 <a class="marca" href="#inicio"><img src="fotos/logo.webp" alt="" width="160" height="160">Empadão da Anna</a>
-<nav aria-label="Principal"><a href="#cardapio">Cardápio</a><a href="#info">Prazos e entrega</a><a href="#quem-faz">Quem faz</a><a href="#duvidas">Dúvidas</a></nav>
+<nav aria-label="Principal"><a href="#cardapio">Cardápio</a><a href="#info">Prazos e entrega</a><a href="#sobre-nos">Sobre nós</a><a href="#duvidas">Dúvidas</a></nav>
 <a class="btn" href="#pedido"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22"><path d="M5 8h14l-1 12H6z"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/></svg><span class="palavra">Pedido</span><span class="num" id="num" aria-label="itens">0</span></a>
 </header>
 <main id="inicio">
@@ -250,7 +252,7 @@ header nav{display:flex}.marca{font-size:21px}
 <section class="faixa" id="como-funciona">
 <h2>Como funciona</h2>
 <ol class="passos">
-<li><h3>Escolha</h3><p>Retirada ou entrega, e os sabores no cardápio.</p></li>
+<li><h3>Escolha</h3><p>Os sabores no cardápio.</p></li>
 <li><h3>Preencha</h3><p>Seus dados, o dia e o horário.</p></li>
 <li><h3>Envie</h3><p>O pedido já vai escrito no WhatsApp.</p></li>
 <li><h3>Combine</h3><p>A Anna confirma horário e pagamento.</p></li>
@@ -261,47 +263,52 @@ header nav{display:flex}.marca{font-size:21px}
 <div class="modos" id="modos-a">
 <label><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M10 20v-5h4v5"/></svg>Retirar no Jd. São Luís<input type="radio" name="modo-a" id="ret-a" value="ret"><span class="ok"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-width="3"/></svg></span></label>
 <label><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17" r="2.5"/><circle cx="18.5" cy="17" r="2.5"/><path d="M8 17h7c0-4 1-6 3-7l-1.5-5H14M3 13h7l1.5 4M3 6h6v5H3z"/></svg>Entrega por aplicativo<input type="radio" name="modo-a" id="ent-a" value="ent"><span class="ok"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-width="3"/></svg></span></label></div>
-<div class="campo extra" id="box-a" hidden><label for="end-a">Endereço / Bairro</label><input id="end-a" autocomplete="street-address" maxlength="300" placeholder="Rua, número e bairro"></div>
+<div class="extra endereco" id="box-a" hidden>
+<div class="campo cep"><label for="cep">CEP</label><input id="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" aria-describedby="cep-msg"><p class="nota" id="cep-msg" role="status">Digite o CEP e o endereço aparece sozinho. <a target="_blank" rel="noopener" href="https://buscacepinter.correios.com.br/">Não sei meu CEP</a></p></div>
+<div class="campo larga"><label for="rua">Rua</label><input id="rua" autocomplete="address-line1" maxlength="120"></div>
+<div class="campo"><label for="numero">Número</label><input id="numero" maxlength="12"></div>
+<div class="campo"><label for="compl">Complemento (opcional)</label><input id="compl" autocomplete="address-line2" maxlength="80" placeholder="Apto, bloco, referência"></div>
+<div class="campo"><label for="bairro">Bairro</label><input id="bairro" autocomplete="address-level3" maxlength="80"></div>
+<div class="campo"><label for="cidade">Cidade</label><input id="cidade" autocomplete="address-level2" maxlength="80"></div></div>
 <p class="nota" id="ret-msg-a" hidden>Endereço exato enviado na confirmação pelo WhatsApp.</p></fieldset>
 <div class="volta" id="volta" hidden><span><b>Que bom ter você de volta!</b><span id="volta-itens"></span></span><button class="btn repetir" type="button">Repetir meu último pedido</button></div>
 <h2 style="margin-top:36px">Cardápio</h2>
-<p class="sub">Toque em Adicionar no tamanho que quiser. Pode misturar sabores.</p>
+<p class="sub">Toque em Selecionar no tamanho que quiser. Pode misturar sabores.</p>
+<button class="limpar" type="button" hidden>Limpar pedido</button>
 <section class="cat" id="cat-empadoes" aria-label="Empadões"><div class="menu"><article class="dish"><img src="fotos/frango.webp" data-foto="frango" alt="Recheio de frango desfiado cremoso com milho" width="440" height="330" decoding="async">
 <div><div class="txt"><h4>Frango com Catupiry</h4><p>Frango cremoso com Catupiry.</p></div>
 <div class="sizes"><div class="size"><span><b>Individual</b><small>1 unidade</small></span><span class="preco">R$ 18,00</span><span class="qty">
 <button type="button" data-tira="frango:ind" aria-label="Tirar um: Frango com Catupiry, Individual" hidden>−</button><output aria-label="Quantidade: Frango com Catupiry, Individual" hidden>0</output>
-<button type="button" class="add" data-add="frango:ind" aria-label="Adicionar: Frango com Catupiry, Individual">Adicionar</button></span></div><div class="size"><span><b>500 ml</b><small>Para dividir</small></span><span class="preco">R$ 25,00</span><span class="qty">
+<button type="button" class="add" data-add="frango:ind" aria-label="Selecionar: Frango com Catupiry, Individual">Selecionar</button></span></div><div class="size"><span><b>500 ml</b><small>Para dividir</small></span><span class="preco">R$ 25,00</span><span class="qty">
 <button type="button" data-tira="frango:m" aria-label="Tirar um: Frango com Catupiry, 500 ml" hidden>−</button><output aria-label="Quantidade: Frango com Catupiry, 500 ml" hidden>0</output>
-<button type="button" class="add" data-add="frango:m" aria-label="Adicionar: Frango com Catupiry, 500 ml">Adicionar</button></span></div><div class="size"><span><b>1,5 litro</b><small>O maior</small></span><span class="preco">R$ 115,00</span><span class="qty">
+<button type="button" class="add" data-add="frango:m" aria-label="Selecionar: Frango com Catupiry, 500 ml">Selecionar</button></span></div><div class="size"><span><b>1,5 litro</b><small>O maior</small></span><span class="preco">R$ 115,00</span><span class="qty">
 <button type="button" data-tira="frango:g" aria-label="Tirar um: Frango com Catupiry, 1,5 litro" hidden>−</button><output aria-label="Quantidade: Frango com Catupiry, 1,5 litro" hidden>0</output>
-<button type="button" class="add" data-add="frango:g" aria-label="Adicionar: Frango com Catupiry, 1,5 litro">Adicionar</button></span></div></div></div></article><article class="dish"><img src="fotos/palmito.webp" data-foto="palmito" alt="Recheio cremoso claro em um pote" width="440" height="330" decoding="async">
+<button type="button" class="add" data-add="frango:g" aria-label="Selecionar: Frango com Catupiry, 1,5 litro">Selecionar</button></span></div></div></div></article><article class="dish"><img src="fotos/palmito.webp" data-foto="palmito" alt="Recheio cremoso claro em um pote" width="440" height="330" decoding="async">
 <div><div class="txt"><h4>Palmito</h4><p>Recheio de palmito.</p></div>
 <div class="sizes"><div class="size"><span><b>Individual</b><small>1 unidade</small></span><span class="preco">R$ 18,00</span><span class="qty">
 <button type="button" data-tira="palmito:ind" aria-label="Tirar um: Palmito, Individual" hidden>−</button><output aria-label="Quantidade: Palmito, Individual" hidden>0</output>
-<button type="button" class="add" data-add="palmito:ind" aria-label="Adicionar: Palmito, Individual">Adicionar</button></span></div><div class="size"><span><b>500 ml</b><small>Para dividir</small></span><span class="preco">R$ 25,00</span><span class="qty">
+<button type="button" class="add" data-add="palmito:ind" aria-label="Selecionar: Palmito, Individual">Selecionar</button></span></div><div class="size"><span><b>500 ml</b><small>Para dividir</small></span><span class="preco">R$ 25,00</span><span class="qty">
 <button type="button" data-tira="palmito:m" aria-label="Tirar um: Palmito, 500 ml" hidden>−</button><output aria-label="Quantidade: Palmito, 500 ml" hidden>0</output>
-<button type="button" class="add" data-add="palmito:m" aria-label="Adicionar: Palmito, 500 ml">Adicionar</button></span></div><div class="size"><span><b>1,5 litro</b><small>O maior</small></span><span class="preco">R$ 115,00</span><span class="qty">
+<button type="button" class="add" data-add="palmito:m" aria-label="Selecionar: Palmito, 500 ml">Selecionar</button></span></div><div class="size"><span><b>1,5 litro</b><small>O maior</small></span><span class="preco">R$ 115,00</span><span class="qty">
 <button type="button" data-tira="palmito:g" aria-label="Tirar um: Palmito, 1,5 litro" hidden>−</button><output aria-label="Quantidade: Palmito, 1,5 litro" hidden>0</output>
-<button type="button" class="add" data-add="palmito:g" aria-label="Adicionar: Palmito, 1,5 litro">Adicionar</button></span></div></div></div></article><article class="dish"><img src="fotos/seca.webp" data-foto="seca" alt="Carne seca desfiada na frigideira" width="440" height="330" decoding="async">
+<button type="button" class="add" data-add="palmito:g" aria-label="Selecionar: Palmito, 1,5 litro">Selecionar</button></span></div></div></div></article><article class="dish"><img src="fotos/seca.webp" data-foto="seca" alt="Carne seca desfiada na frigideira" width="440" height="330" decoding="async">
 <div><div class="txt"><span class="tag">Queridinha dos clientes</span><h4>Carne seca</h4><p>Carne seca desfiada, no ponto certo.</p></div>
 <div class="sizes"><div class="size"><span><b>Individual</b><small>1 unidade</small></span><span class="preco">R$ 22,00</span><span class="qty">
 <button type="button" data-tira="seca:ind" aria-label="Tirar um: Carne seca, Individual" hidden>−</button><output aria-label="Quantidade: Carne seca, Individual" hidden>0</output>
-<button type="button" class="add" data-add="seca:ind" aria-label="Adicionar: Carne seca, Individual">Adicionar</button></span></div><div class="size"><span><b>500 ml</b><small>Para dividir</small></span><span class="preco">R$ 29,00</span><span class="qty">
+<button type="button" class="add" data-add="seca:ind" aria-label="Selecionar: Carne seca, Individual">Selecionar</button></span></div><div class="size"><span><b>500 ml</b><small>Para dividir</small></span><span class="preco">R$ 29,00</span><span class="qty">
 <button type="button" data-tira="seca:m" aria-label="Tirar um: Carne seca, 500 ml" hidden>−</button><output aria-label="Quantidade: Carne seca, 500 ml" hidden>0</output>
-<button type="button" class="add" data-add="seca:m" aria-label="Adicionar: Carne seca, 500 ml">Adicionar</button></span></div><div class="size"><span><b>1,5 litro</b><small>O maior</small></span><span class="preco">R$ 119,00</span><span class="qty">
+<button type="button" class="add" data-add="seca:m" aria-label="Selecionar: Carne seca, 500 ml">Selecionar</button></span></div><div class="size"><span><b>1,5 litro</b><small>O maior</small></span><span class="preco">R$ 119,00</span><span class="qty">
 <button type="button" data-tira="seca:g" aria-label="Tirar um: Carne seca, 1,5 litro" hidden>−</button><output aria-label="Quantidade: Carne seca, 1,5 litro" hidden>0</output>
-<button type="button" class="add" data-add="seca:g" aria-label="Adicionar: Carne seca, 1,5 litro">Adicionar</button></span></div></div></div></article><article class="dish"><img src="fotos/maluca.webp" data-foto="maluca" alt="Empadas douradas sobre uma tábua de madeira" width="440" height="330" decoding="async">
+<button type="button" class="add" data-add="seca:g" aria-label="Selecionar: Carne seca, 1,5 litro">Selecionar</button></span></div></div></div></article><article class="dish"><img src="fotos/maluca.webp" data-foto="maluca" alt="Empadas douradas sobre uma tábua de madeira" width="440" height="330" decoding="async">
 <div><div class="txt"><h4>Carne maluca</h4><p>Recheio de carne maluca.</p></div>
 <div class="sizes"><div class="size"><span><b>Individual</b><small>1 unidade</small></span><span class="preco">R$ 22,00</span><span class="qty">
 <button type="button" data-tira="maluca:ind" aria-label="Tirar um: Carne maluca, Individual" hidden>−</button><output aria-label="Quantidade: Carne maluca, Individual" hidden>0</output>
-<button type="button" class="add" data-add="maluca:ind" aria-label="Adicionar: Carne maluca, Individual">Adicionar</button></span></div><div class="size"><span><b>500 ml</b><small>Para dividir</small></span><span class="preco">R$ 29,00</span><span class="qty">
+<button type="button" class="add" data-add="maluca:ind" aria-label="Selecionar: Carne maluca, Individual">Selecionar</button></span></div><div class="size"><span><b>500 ml</b><small>Para dividir</small></span><span class="preco">R$ 29,00</span><span class="qty">
 <button type="button" data-tira="maluca:m" aria-label="Tirar um: Carne maluca, 500 ml" hidden>−</button><output aria-label="Quantidade: Carne maluca, 500 ml" hidden>0</output>
-<button type="button" class="add" data-add="maluca:m" aria-label="Adicionar: Carne maluca, 500 ml">Adicionar</button></span></div><div class="size"><span><b>1,5 litro</b><small>O maior</small></span><span class="preco">R$ 119,00</span><span class="qty">
+<button type="button" class="add" data-add="maluca:m" aria-label="Selecionar: Carne maluca, 500 ml">Selecionar</button></span></div><div class="size"><span><b>1,5 litro</b><small>O maior</small></span><span class="preco">R$ 119,00</span><span class="qty">
 <button type="button" data-tira="maluca:g" aria-label="Tirar um: Carne maluca, 1,5 litro" hidden>−</button><output aria-label="Quantidade: Carne maluca, 1,5 litro" hidden>0</output>
-<button type="button" class="add" data-add="maluca:g" aria-label="Adicionar: Carne maluca, 1,5 litro">Adicionar</button></span></div></div></div></article></div></section>
-<section class="cat" id="cat-caixas"><h3>Caixas e combos</h3><div class="cards"><article class="card"><img src="fotos/caixas.webp" data-foto="caixas" alt="Caixas cheias de empadas individuais" width="640" height="853" decoding="async">
-<div><span class="selo"><mark class="ph">Lançamento</mark></span><h4>Caixa com 4 empadas</h4><p>4 individuais • <mark class="ph">serve quantas pessoas</mark></p><p>Você escolhe os sabores, pode misturar.</p>
-<div class="pe"><span class="preco"><mark class="ph">preço</mark></span><button class="btn escuro" type="button" data-item="caixa:caixa4" aria-label="Escolher sabores: Caixa com 4 empadas">Escolher sabores</button></div></div></article><article class="card festa"><div><h4>Precisa de mais para uma festa?</h4><p>Conte a data, a quantidade e os sabores.</p><a class="link" target="_blank" rel="noopener" href="https://wa.me/5511986461795?text=Ol%C3%A1%2C%20Anna%21%20Quero%20fazer%20uma%20encomenda%20grande.%0A%0AData%3A%0AQuantidade%3A%0ASabores%3A">Combinar com a Anna</a></div></article></div></section>
+<button type="button" class="add" data-add="maluca:g" aria-label="Selecionar: Carne maluca, 1,5 litro">Selecionar</button></span></div></div></div></article></div></section>
+<section class="cat" id="cat-caixas" aria-label="Caixas e festas"><div class=""><article class="card festa"><div><h4>Precisa de mais para uma festa?</h4><p>Conte a data, a quantidade e os sabores.</p><a class="link" target="_blank" rel="noopener" href="https://wa.me/5511986461795?text=Ol%C3%A1%2C%20Anna%21%20Quero%20fazer%20uma%20encomenda%20grande.%0A%0AData%3A%0AQuantidade%3A%0ASabores%3A">Combinar com a Anna</a></div></article></div></section>
 <noscript><p class="sub">Para montar o pedido aqui, ative o JavaScript. Ou peça direto pelo WhatsApp: <a href="https://wa.me/5511986461795">(11) 98646-1795</a>.</p></noscript>
 </section>
 <section class="faixa" id="pedido">
@@ -309,19 +316,12 @@ header nav{display:flex}.marca{font-size:21px}
 <div class="colunas">
 <div class="caixa itens">
 <h3>Sua caixinha</h3>
-<div class="vazio" id="vazio"><p>Sua caixinha ainda está vazia. Que tal começar por um de frango?</p>
-<button class="btn" type="button" id="comecar" data-add="frango:ind">Quero um de frango</button>
+<div class="vazio" id="vazio"><p><a id="comecar" href="#cat-empadoes">Escolha os sabores no cardápio</a>.</p>
 <button class="link repetir" type="button" id="repetir2">Repetir meu último pedido</button></div>
 <ul id="itens"></ul>
-<div class="rodape" id="rodape" hidden><button class="link limpar" type="button" id="limpar">Limpar pedido</button><a class="link" style="display:flex;align-items:center" href="#cat-empadoes">Adicionar mais itens</a></div>
+<div class="rodape" id="rodape" hidden><button class="limpar" type="button">Limpar pedido</button><a class="link" style="display:flex;align-items:center" href="#cat-empadoes">Adicionar mais itens</a></div>
 </div>
 <form id="form" novalidate>
-<fieldset class="modo"><legend>Retirada ou entrega</legend>
-<div class="modos" id="modos-b">
-<label><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M10 20v-5h4v5"/></svg>Retirar no Jd. São Luís<input type="radio" name="modo-b" id="ret-b" value="ret"><span class="ok"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-width="3"/></svg></span></label>
-<label><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17" r="2.5"/><circle cx="18.5" cy="17" r="2.5"/><path d="M8 17h7c0-4 1-6 3-7l-1.5-5H14M3 13h7l1.5 4M3 6h6v5H3z"/></svg>Entrega por aplicativo<input type="radio" name="modo-b" id="ent-b" value="ent"><span class="ok"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-width="3"/></svg></span></label></div>
-<div class="campo extra" id="box-b" hidden><label for="end-b">Endereço / Bairro</label><input id="end-b" autocomplete="street-address" maxlength="300" placeholder="Rua, número e bairro"></div>
-<p class="nota" id="ret-msg-b" hidden>Endereço exato enviado na confirmação pelo WhatsApp.</p></fieldset>
 <div class="campo"><label for="nome">Seu nome</label><input id="nome" autocomplete="name" maxlength="80"></div>
 <div class="campo"><label for="fone">Seu telefone com DDD</label><input id="fone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(11) 90000-0000"></div>
 <fieldset class="campo quando"><legend>Para que dia e horário?</legend><div class="dupla">
@@ -330,10 +330,11 @@ header nav{display:flex}.marca{font-size:21px}
 <p class="nota">Prazo mínimo: <mark class="ph">Quantas horas ou dias antes</mark></p></fieldset>
 <div class="campo"><label for="pag">Forma de pagamento</label><select id="pag"><option value="">Selecione</option><option>Pix</option><option>Cartão de crédito</option><option>Cartão de débito</option></select></div>
 <div class="campo"><label for="obs">Observações (opcional)</label><textarea id="obs" maxlength="400" placeholder="Troco, ponto de referência"></textarea></div>
-<p class="nota" style="margin:0">Seus dados ficam só neste aparelho e vão na mensagem para a Anna.</p>
+<p class="nota" style="margin:0">Seus dados ficam só neste aparelho e vão na mensagem para a Anna. O CEP é consultado no ViaCEP.</p>
 </form>
 <div class="caixa fecho">
 <div class="total"><span>Total <small id="ressalva"></small></span><output id="total">R$ 0,00</output></div>
+<p class="receber" id="receber" hidden><span></span> <a href="#modos-a">Trocar</a></p>
 <div id="faltou" role="alert" hidden><b>Falta pouco! Complete:</b><ul></ul></div>
 <a class="btn" id="enviar" target="_blank" rel="noopener" href="#pedido"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.6z"/><path d="M8.5 8.5c0 4 3 7 7 7l.8-2-2.3-1-1 1c-1.2-.5-2-1.3-2.5-2.5l1-1-1-2.3z"/></svg>Enviar pelo WhatsApp</a>
 <p class="nota">O WhatsApp abre com o pedido escrito. Confira e toque em enviar.</p>
@@ -343,17 +344,9 @@ header nav{display:flex}.marca{font-size:21px}
 </div>
 </div>
 </section>
-<section class="faixa" id="info">
-<h2>Antes de encomendar</h2>
-<dl class="info"><div><dt>Prazo mínimo</dt><dd><mark class="ph">Quantas horas ou dias antes</mark></dd></div><div><dt>Horário de atendimento</dt><dd><mark class="ph">Dias da semana e horários</mark></dd></div><div><dt>Entrega por aplicativo</dt><dd><mark class="ph">Bairros atendidos</mark>. A taxa é combinada pelo WhatsApp.</dd></div><div><dt>Retirada</dt><dd>Jardim São Luís, Zona Sul. O endereço exato vai na confirmação.</dd></div></dl>
-</section>
-<section class="faixa fala" id="depoimentos">
-<h2>Quem já provou</h2>
-<div class="falas"><blockquote><mark class="ph">Depoimento curto de cliente, com autorização</mark><footer><mark class="ph">Nome e bairro</mark></footer></blockquote><blockquote><mark class="ph">Depoimento curto de cliente, com autorização</mark><footer><mark class="ph">Nome e bairro</mark></footer></blockquote><blockquote><mark class="ph">Depoimento curto de cliente, com autorização</mark><footer><mark class="ph">Nome e bairro</mark></footer></blockquote></div>
-</section>
-<section class="faixa quem" id="quem-faz">
+<section class="faixa quem" id="sobre-nos">
 <img src="fotos/anna.webp" loading="lazy" decoding="async" width="640" height="737" alt="Anna sorrindo atrás de caixas de encomendas do Empadão da Anna">
-<div><h2>Quem faz é a Anna</h2>
+<div><h2>Sobre nós</h2>
 <p>A produção é artesanal, do preparo dos recheios ao forno. Cada caixinha que sai leva carinho, dedicação e um sonho que cresce a cada encomenda.</p>
 <p>Acompanhe no Instagram: <a target="_blank" rel="noopener" href="https://www.instagram.com/empadaodaaanna/">@empadaodaaanna</a></p></div>
 </section>
@@ -364,6 +357,14 @@ header nav{display:flex}.marca{font-size:21px}
 <figure><img src="fotos/g-forno.webp" alt="Empadões assando no forno, alguns com um coração marcado na massa" width="560" height="448" loading="lazy" decoding="async"><figcaption>No forno, com um coração na massa</figcaption></figure>
 <figure><img src="fotos/g-pronto.webp" alt="Empadas individuais douradas sobre uma tábua de madeira" width="560" height="448" loading="lazy" decoding="async"><figcaption>Dourados e prontos para a encomenda</figcaption></figure>
 </div>
+</section>
+<section class="faixa fala" id="depoimentos">
+<h2>Quem já provou</h2>
+<div class="falas"><blockquote><mark class="ph">Depoimento curto de cliente, com autorização</mark><footer><mark class="ph">Nome e bairro</mark></footer></blockquote><blockquote><mark class="ph">Depoimento curto de cliente, com autorização</mark><footer><mark class="ph">Nome e bairro</mark></footer></blockquote><blockquote><mark class="ph">Depoimento curto de cliente, com autorização</mark><footer><mark class="ph">Nome e bairro</mark></footer></blockquote></div>
+</section>
+<section class="faixa" id="info">
+<h2>Antes de encomendar</h2>
+<dl class="info"><div><dt>Prazo mínimo</dt><dd><mark class="ph">Quantas horas ou dias antes</mark></dd></div><div><dt>Horário de atendimento</dt><dd><mark class="ph">Dias da semana e horários</mark></dd></div><div><dt>Entrega por aplicativo</dt><dd><mark class="ph">Bairros atendidos</mark>. A taxa é combinada pelo WhatsApp.</dd></div><div><dt>Retirada</dt><dd>Jardim São Luís, Zona Sul. O endereço exato vai na confirmação.</dd></div></dl>
 </section>
 <section class="faixa faq" id="duvidas">
 <h2 style="margin-bottom:14px">Dúvidas</h2>
@@ -388,12 +389,13 @@ header nav{display:flex}.marca{font-size:21px}
 <div class="barra-modal"><span class="mais-menos"><button type="button" id="menos" aria-label="Diminuir quantidade">−</button><output id="qtd" aria-label="Quantidade">1</output><button type="button" id="mais" aria-label="Aumentar quantidade">+</button></span><button class="btn" type="button" id="por"></button></div>
 </dialog>
 
-<script type="application/json" id="dados">{"whats": "5511986461795", "whatsTexto": "(11) 98646-1795", "info": [{"titulo": "Prazo mínimo", "texto": "[Quantas horas ou dias antes]"}, {"titulo": "Horário de atendimento", "texto": "[Dias da semana e horários]"}, {"titulo": "Entrega por aplicativo", "texto": "[Bairros atendidos]. A taxa é combinada pelo WhatsApp."}, {"titulo": "Retirada", "texto": "Jardim São Luís, Zona Sul. O endereço exato vai na confirmação."}], "tamanhos": [{"id": "ind", "nome": "Individual", "rende": "1 unidade"}, {"id": "m", "nome": "500 ml", "rende": "Para dividir"}, {"id": "g", "nome": "1,5 litro", "rende": "O maior"}], "sabores": [{"id": "frango", "nome": "Frango com Catupiry", "produto": "Empadão de frango com Catupiry", "desc": "Frango cremoso com Catupiry.", "precos": {"ind": 18, "m": 25, "g": 115}, "foto": "frango", "alt": "Recheio de frango desfiado cremoso com milho"}, {"id": "palmito", "nome": "Palmito", "produto": "Empadão de palmito", "desc": "Recheio de palmito.", "precos": {"ind": 18, "m": 25, "g": 115}, "foto": "palmito", "alt": "Recheio cremoso claro em um pote"}, {"id": "seca", "nome": "Carne seca", "produto": "Empadão de carne seca", "selo": "Queridinha dos clientes", "desc": "Carne seca desfiada, no ponto certo.", "precos": {"ind": 22, "m": 29, "g": 119}, "foto": "seca", "alt": "Carne seca desfiada na frigideira"}, {"id": "maluca", "nome": "Carne maluca", "produto": "Empadão de carne maluca", "desc": "Recheio de carne maluca.", "precos": {"ind": 22, "m": 29, "g": 119}, "foto": "maluca", "alt": "Empadas douradas sobre uma tábua de madeira"}], "caixas": [{"id": "caixa4", "selo": "[Lançamento]", "nome": "Caixa com 4 empadas", "quantidade": 4, "preco": null, "rende": "4 individuais • [serve quantas pessoas]", "desc": "Você escolhe os sabores, pode misturar.", "foto": "caixas", "alt": "Caixas cheias de empadas individuais"}], "adicionais": [{"id": "presente", "nome": "Embalagem para presente", "preco": null}, {"id": "extra1", "nome": "[Nome do adicional]", "preco": null}], "depoimentos": [{"texto": "[Depoimento curto de cliente, com autorização]", "nome": "[Nome e bairro]"}, {"texto": "[Depoimento curto de cliente, com autorização]", "nome": "[Nome e bairro]"}, {"texto": "[Depoimento curto de cliente, com autorização]", "nome": "[Nome e bairro]"}]}</script>
+<script type="application/json" id="dados">{"whats": "5511986461795", "whatsTexto": "(11) 98646-1795", "info": [{"titulo": "Prazo mínimo", "texto": "[Quantas horas ou dias antes]"}, {"titulo": "Horário de atendimento", "texto": "[Dias da semana e horários]"}, {"titulo": "Entrega por aplicativo", "texto": "[Bairros atendidos]. A taxa é combinada pelo WhatsApp."}, {"titulo": "Retirada", "texto": "Jardim São Luís, Zona Sul. O endereço exato vai na confirmação."}], "tamanhos": [{"id": "ind", "nome": "Individual", "rende": "1 unidade"}, {"id": "m", "nome": "500 ml", "rende": "Para dividir"}, {"id": "g", "nome": "1,5 litro", "rende": "O maior"}], "sabores": [{"id": "frango", "nome": "Frango com Catupiry", "produto": "Empadão de frango com Catupiry", "desc": "Frango cremoso com Catupiry.", "precos": {"ind": 18, "m": 25, "g": 115}, "foto": "frango", "alt": "Recheio de frango desfiado cremoso com milho"}, {"id": "palmito", "nome": "Palmito", "produto": "Empadão de palmito", "desc": "Recheio de palmito.", "precos": {"ind": 18, "m": 25, "g": 115}, "foto": "palmito", "alt": "Recheio cremoso claro em um pote"}, {"id": "seca", "nome": "Carne seca", "produto": "Empadão de carne seca", "selo": "Queridinha dos clientes", "desc": "Carne seca desfiada, no ponto certo.", "precos": {"ind": 22, "m": 29, "g": 119}, "foto": "seca", "alt": "Carne seca desfiada na frigideira"}, {"id": "maluca", "nome": "Carne maluca", "produto": "Empadão de carne maluca", "desc": "Recheio de carne maluca.", "precos": {"ind": 22, "m": 29, "g": 119}, "foto": "maluca", "alt": "Empadas douradas sobre uma tábua de madeira"}], "caixas": [], "adicionais": [{"id": "presente", "nome": "Embalagem para presente", "preco": null}, {"id": "extra1", "nome": "[Nome do adicional]", "preco": null}], "depoimentos": [{"texto": "[Depoimento curto de cliente, com autorização]", "nome": "[Nome e bairro]"}, {"texto": "[Depoimento curto de cliente, com autorização]", "nome": "[Nome e bairro]"}, {"texto": "[Depoimento curto de cliente, com autorização]", "nome": "[Nome e bairro]"}]}</script>
 <script>
 {
 const D = JSON.parse(document.getElementById('dados').textContent);
 const $ = i => document.getElementById(i), todos = s => document.querySelectorAll(s);
-const CHAVE = 'empadao2-pedido', ULTIMO = 'empadao2-ultimo', CAMPOS = ['nome', 'fone', 'data', 'hora', 'pag', 'obs'];
+const CHAVE = 'empadao2-pedido', ULTIMO = 'empadao2-ultimo', CAMPOS = ['nome', 'fone', 'data', 'hora', 'pag', 'obs', 'cep', 'rua', 'numero', 'compl', 'bairro', 'cidade'];
+const texto = i => $(i).value.trim();
 const brl = n => 'R$ ' + n.toFixed(2).replace('.', ',');
 const dois = n => String(n).padStart(2, '0');
 const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -426,14 +428,15 @@ const valido = l => { try {
 } catch { return false; } };
 const le = k => { try { const s = JSON.parse(localStorage.getItem(k)); return s && Array.isArray(s.itens) ? s : null; } catch { return null; } };
 const guarda = k => { try { localStorage.setItem(k, JSON.stringify(estado())); } catch {} };
-const estado = () => ({itens, modo, end: $('end-a').value, f: Object.fromEntries(CAMPOS.map(i => [i, $(i).value]))});
+const estado = () => ({itens, modo, f: Object.fromEntries(CAMPOS.map(i => [i, $(i).value]))});
 const aplica = s => {
   itens = (s.itens || []).filter(valido);
   modo = ['ret', 'ent'].includes(s.modo) ? s.modo : '';
-  $('end-a').value = $('end-b').value = s.end || '';
   CAMPOS.forEach(i => { $(i).value = s.f?.[i] || ''; });
   if ($('data').value < hoje) $('data').value = '';
 };
+
+const endereco = () => [[texto('rua'), texto('numero'), texto('compl')].filter(Boolean).join(', '), texto('bairro'), texto('cidade'), texto('cep') && 'CEP ' + texto('cep')].filter(Boolean).join(' - ');
 
 /* ---------- Mensagem do WhatsApp ---------- */
 const LINHA = '------------------------------';
@@ -445,7 +448,7 @@ const mensagem = () => {
     `Feito em ${dia.join('/')}/${h.getFullYear()} às ${hora.slice(0, 2).join(':')}`, LINHA,
     `*Nome:* ${$('nome').value.trim()}`, `*Fone:* ${$('fone').value.trim()}`,
     `*Tipo:* ${ent ? 'Entrega por aplicativo' : 'Retirada no Jd. São Luís'}`,
-    ent && `*Endereço:* ${$('end-a').value.trim()}`,
+    ent && `*Endereço:* ${endereco()}`,
     `*Para:* ${d.split('-').reverse().join('/')} às ${$('hora').value}`, LINHA,
     ...itens.flatMap(l => [`➡️ ${l.q}x ${nome(l)}: ${valor(l)}`, ...detalhes(l).map(t => '     ' + t)]),
     obs && `*Observações:* ${obs}`, LINHA,
@@ -458,8 +461,12 @@ const linkWhats = () => `https://wa.me/${D.whats}?text=${encodeURIComponent(mens
 const problemas = () => {
   const p = [], d = $('data').value, h = $('hora').value, a = new Date();
   if (!itens.length) p.push(['comecar', '', 'Escolher um item do cardápio']);
-  if (!modo) p.push(['modos-b', 'Escolha retirar ou receber em casa.', 'Dizer se vai retirar ou receber']);
-  if (modo === 'ent' && !$('end-a').value.trim()) p.push(['end-b', 'Escreva o endereço e o bairro.', 'Preencher o endereço']);
+  if (!modo) p.push(['modos-a', 'Escolha retirar ou receber em casa.', 'Dizer se vai retirar ou receber']);
+  if (modo === 'ent') {
+    if (!texto('rua')) p.push(['rua', 'Escreva a rua.', 'Escrever a rua da entrega']);
+    if (!texto('numero')) p.push(['numero', 'Escreva o número.', 'Escrever o número da casa ou prédio']);
+    if (!texto('bairro')) p.push(['bairro', 'Escreva o bairro.', 'Escrever o bairro']);
+  }
   if (!$('nome').value.trim()) p.push(['nome', 'Escreva seu nome.', 'Escrever seu nome']);
   if (!/^\d{10,13}$/.test($('fone').value.replace(/\D/g, ''))) p.push(['fone', 'Escreva o telefone com DDD, como (11) 90000-0000.', 'Escrever seu telefone com DDD']);
   if (!d || d < hoje) p.push(['data', d ? 'Escolha um dia a partir de hoje.' : 'Escolha o dia.', 'Escolher o dia']);
@@ -469,8 +476,8 @@ const problemas = () => {
   return p;
 };
 const mostraErros = so => {
-  todos('form .erro').forEach(e => e.remove());
-  todos('#form [aria-invalid]').forEach(e => { e.removeAttribute('aria-invalid'); });
+  todos('#cardapio .erro, #form .erro').forEach(e => e.remove());
+  todos('#cardapio [aria-invalid], #form [aria-invalid]').forEach(e => { e.removeAttribute('aria-invalid'); });
   const p = problemas().filter(x => so ? x[0] === so : tentou);
   p.filter(x => x[1]).forEach(([id, texto]) => {
     const e = document.createElement('p');
@@ -491,10 +498,9 @@ const atualiza = () => {
     <span class="acoes"><span class="mais-menos"><button type="button" id="i-${i}-menos" data-i="${i}" data-v="-1" aria-label="Tirar um: ${esc(nome(l))}">−</button><output aria-label="Quantidade">${l.q}</output><button type="button" id="i-${i}-mais" data-i="${i}" data-v="1" aria-label="Colocar mais um: ${esc(nome(l))}">+</button></span>
     <button class="link" type="button" id="i-${i}-editar" data-i="${i}" aria-label="Personalizar: ${esc(nome(l))}">Personalizar</button></span></li>`).join('');
   todos('[data-add]').forEach(b => {
-    if (b.id === 'comecar') return;
     const q = doTamanho(b.dataset.add).reduce((a, l) => a + l.q, 0), [menos, conta] = b.parentElement.children, rotulo = b.getAttribute('aria-label').split(': ')[1];
     menos.hidden = conta.hidden = !q; conta.textContent = q;
-    b.textContent = q ? '+' : 'Adicionar'; b.classList.toggle('add', !q); b.setAttribute('aria-label', `${q ? 'Colocar mais um' : 'Adicionar'}: ${rotulo}`);
+    b.textContent = q ? '+' : 'Selecionar'; b.classList.toggle('add', !q); b.setAttribute('aria-label', `${q ? 'Colocar mais um' : 'Selecionar'}: ${rotulo}`);
   });
   $('num').textContent = s.n;
   $('barra-txt').textContent = `${s.n} ${s.n === 1 ? 'item' : 'itens'} • ${brl(s.v)}${s.falta ? ' +' : ''}`;
@@ -503,10 +509,11 @@ const atualiza = () => {
   $('ressalva').textContent = [s.falta && 'mais os itens a confirmar', ent && s.n && 'sem a entrega'].filter(Boolean).join(', ');
   $('volta').hidden = s.n > 0 || !ultimo.length; $('repetir2').hidden = !ultimo.length;
   $('volta-itens').textContent = ultimo.map(l => `${l.q}x ${nome(l)}`).join(', ');
-  for (const x of ['a', 'b']) {
-    if (modo) $(`${modo}-${x}`).checked = true; else todos(`[name=modo-${x}]`).forEach(r => { r.checked = false; });
-    $('box-' + x).hidden = !ent; $('ret-msg-' + x).hidden = modo !== 'ret';
-  }
+  todos('[name=modo-a]').forEach(r => { r.checked = r.value === modo; });
+  $('box-a').hidden = !ent; $('ret-msg-a').hidden = modo !== 'ret';
+  $('receber').hidden = !modo;
+  $('receber').firstElementChild.textContent = ent ? 'Entrega por aplicativo' + (texto('rua') ? ': ' + endereco() : '') : 'Retirada no Jd. São Luís';
+  todos('.limpar').forEach(b => { b.hidden = !(s.n || modo || ['data', 'hora', 'pag', 'obs'].some(texto)); });
   $('enviar').href = problemas().length ? '#pedido' : linkWhats();
   $('passo').hidden = true;
   mostraErros(); guarda(CHAVE);
@@ -627,17 +634,50 @@ $('itens').addEventListener('click', e => {
   const b = e.target.closest('[data-i]'); if (!b) return;
   const i = Number(b.dataset.i);
   if (!b.dataset.v) return abre(itens[i], i);
-  const copia = structuredClone(itens);
+  const copia = structuredClone(estado());
   itens[i].q = Math.min(99, itens[i].q + Number(b.dataset.v));
   if (itens[i].q < 1) { antes = copia; itens.splice(i, 1); atualiza(); avisa('Item retirado.', true); $('desfazer').focus({preventScroll: true}); } else atualiza();
 });
-$('limpar').addEventListener('click', () => { antes = itens; itens = []; tentou = false; atualiza(); avisa('Pedido limpo.', true); $('desfazer').focus({preventScroll: true}); });
-$('desfazer').addEventListener('click', () => { itens = antes; $('aviso').hidden = true; atualiza(); });
+// Limpar zera itens, retirada ou entrega, dia, horário, pagamento e observações. Nome, telefone e endereço ficam.
+todos('.limpar').forEach(b => b.addEventListener('click', () => {
+  antes = structuredClone(estado()); itens = []; modo = ''; tentou = false;
+  ['data', 'hora', 'pag', 'obs'].forEach(i => { $(i).value = ''; });
+  atualiza(); avisa('Pedido limpo.', true); $('desfazer').focus({preventScroll: true});
+}));
+$('desfazer').addEventListener('click', () => { aplica(antes); $('aviso').hidden = true; atualiza(); });
 todos('.repetir').forEach(b => b.addEventListener('click', () => { const s = le(ULTIMO); if (!s) return; aplica({...s, f: {...s.f, data: ''}}); atualiza(); vaiPara('enviar'); }));
-for (const x of ['a', 'b']) {
-  todos(`[name=modo-${x}]`).forEach(r => r.addEventListener('change', () => { modo = r.value; atualiza(); }));
-  $('end-' + x).addEventListener('input', () => { $(x === 'a' ? 'end-b' : 'end-a').value = $('end-' + x).value; atualiza(); });
-}
+todos('[name=modo-a]').forEach(r => r.addEventListener('change', () => { modo = r.value; atualiza(); }));
+
+/* CEP: busca a rua no ViaCEP e, se ele não responder, na BrasilAPI. Sem resposta, a pessoa digita. */
+const pega = async url => {
+  const r = await fetch(url, {signal: AbortSignal.timeout(5000), referrerPolicy: 'no-referrer'});
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+};
+const buscaCep = async n => {
+  try { const d = await pega(`https://viacep.com.br/ws/${n}/json/`); return !d || d.erro ? null : {rua: d.logradouro, bairro: d.bairro, cidade: d.localidade, uf: d.uf}; }
+  catch { const d = await pega(`https://brasilapi.com.br/api/cep/v1/${n}`); return d && {rua: d.street, bairro: d.neighborhood, cidade: d.city, uf: d.state}; }
+};
+const dizCep = t => { $('cep-msg').textContent = t; };
+let ultimoCep = '';
+$('cep').addEventListener('input', async () => {
+  const c = $('cep'), n = c.value.replace(/\D/g, '').slice(0, 8);
+  if (c.selectionStart === c.value.length) c.value = n.length > 5 ? n.slice(0, 5) + '-' + n.slice(5) : n;
+  if (n.length < 8) { ultimoCep = ''; return; }
+  if (n === ultimoCep) return;
+  ultimoCep = n; dizCep('Buscando o endereço...');
+  let d, falhou = false;
+  try { d = await buscaCep(n); } catch { falhou = true; }
+  if (ultimoCep !== n) return;   // a pessoa já mudou o CEP
+  if (falhou) return dizCep('Não consegui buscar agora. Preencha o endereço abaixo.');
+  if (!d) return dizCep('Não encontrei esse CEP. Confira os números ou preencha abaixo.');
+  $('rua').value = d.rua || ''; $('bairro').value = d.bairro || ''; $('cidade').value = d.cidade ? `${d.cidade}/${d.uf}` : '';
+  dizCep(d.rua ? 'Endereço encontrado. Falta o número.' : 'Encontrei a cidade. Complete a rua e o bairro.');
+  atualiza();
+  if (document.activeElement === c) $(d.rua ? 'numero' : 'rua').focus();
+});
+$('box-a').addEventListener('input', () => atualiza());
 $('fone').addEventListener('input', () => {
   const c = $('fone'), d = c.value.replace(/\D/g, '');
   if (c.selectionStart !== c.value.length || d.length > 11 || d.length < 3) return;
@@ -645,7 +685,7 @@ $('fone').addEventListener('input', () => {
   c.value = `(${d.slice(0, 2)}) ${d.slice(2, m)}` + (d.length > m ? '-' + d.slice(m) : '');
 });
 $('fone').addEventListener('blur', () => { if ($('fone').value && !tentou) mostraErros('fone'); });
-$('form').addEventListener('input', e => { if (!e.target.id.startsWith('end-') && !e.target.name?.startsWith('modo')) atualiza(); });
+$('form').addEventListener('input', e => { atualiza(); });
 $('form').addEventListener('submit', e => e.preventDefault());
 $('enviar').addEventListener('click', e => {
   const p = problemas();

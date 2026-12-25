@@ -1,7 +1,8 @@
 {
 const D = JSON.parse(document.getElementById('dados').textContent);
 const $ = i => document.getElementById(i), todos = s => document.querySelectorAll(s);
-const CHAVE = 'empadao2-pedido', ULTIMO = 'empadao2-ultimo', CAMPOS = ['nome', 'fone', 'data', 'hora', 'pag', 'obs'];
+const CHAVE = 'empadao2-pedido', ULTIMO = 'empadao2-ultimo', CAMPOS = ['nome', 'fone', 'data', 'hora', 'pag', 'obs', 'cep', 'rua', 'numero', 'compl', 'bairro', 'cidade'];
+const texto = i => $(i).value.trim();
 const brl = n => 'R$ ' + n.toFixed(2).replace('.', ',');
 const dois = n => String(n).padStart(2, '0');
 const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -34,14 +35,15 @@ const valido = l => { try {
 } catch { return false; } };
 const le = k => { try { const s = JSON.parse(localStorage.getItem(k)); return s && Array.isArray(s.itens) ? s : null; } catch { return null; } };
 const guarda = k => { try { localStorage.setItem(k, JSON.stringify(estado())); } catch {} };
-const estado = () => ({itens, modo, end: $('end-a').value, f: Object.fromEntries(CAMPOS.map(i => [i, $(i).value]))});
+const estado = () => ({itens, modo, f: Object.fromEntries(CAMPOS.map(i => [i, $(i).value]))});
 const aplica = s => {
   itens = (s.itens || []).filter(valido);
   modo = ['ret', 'ent'].includes(s.modo) ? s.modo : '';
-  $('end-a').value = $('end-b').value = s.end || '';
   CAMPOS.forEach(i => { $(i).value = s.f?.[i] || ''; });
   if ($('data').value < hoje) $('data').value = '';
 };
+
+const endereco = () => [[texto('rua'), texto('numero'), texto('compl')].filter(Boolean).join(', '), texto('bairro'), texto('cidade'), texto('cep') && 'CEP ' + texto('cep')].filter(Boolean).join(' - ');
 
 /* ---------- Mensagem do WhatsApp ---------- */
 const LINHA = '------------------------------';
@@ -53,7 +55,7 @@ const mensagem = () => {
     `Feito em ${dia.join('/')}/${h.getFullYear()} às ${hora.slice(0, 2).join(':')}`, LINHA,
     `*Nome:* ${$('nome').value.trim()}`, `*Fone:* ${$('fone').value.trim()}`,
     `*Tipo:* ${ent ? 'Entrega por aplicativo' : 'Retirada no Jd. São Luís'}`,
-    ent && `*Endereço:* ${$('end-a').value.trim()}`,
+    ent && `*Endereço:* ${endereco()}`,
     `*Para:* ${d.split('-').reverse().join('/')} às ${$('hora').value}`, LINHA,
     ...itens.flatMap(l => [`➡️ ${l.q}x ${nome(l)}: ${valor(l)}`, ...detalhes(l).map(t => '     ' + t)]),
     obs && `*Observações:* ${obs}`, LINHA,
@@ -66,8 +68,12 @@ const linkWhats = () => `https://wa.me/${D.whats}?text=${encodeURIComponent(mens
 const problemas = () => {
   const p = [], d = $('data').value, h = $('hora').value, a = new Date();
   if (!itens.length) p.push(['comecar', '', 'Escolher um item do cardápio']);
-  if (!modo) p.push(['modos-b', 'Escolha retirar ou receber em casa.', 'Dizer se vai retirar ou receber']);
-  if (modo === 'ent' && !$('end-a').value.trim()) p.push(['end-b', 'Escreva o endereço e o bairro.', 'Preencher o endereço']);
+  if (!modo) p.push(['modos-a', 'Escolha retirar ou receber em casa.', 'Dizer se vai retirar ou receber']);
+  if (modo === 'ent') {
+    if (!texto('rua')) p.push(['rua', 'Escreva a rua.', 'Escrever a rua da entrega']);
+    if (!texto('numero')) p.push(['numero', 'Escreva o número.', 'Escrever o número da casa ou prédio']);
+    if (!texto('bairro')) p.push(['bairro', 'Escreva o bairro.', 'Escrever o bairro']);
+  }
   if (!$('nome').value.trim()) p.push(['nome', 'Escreva seu nome.', 'Escrever seu nome']);
   if (!/^\d{10,13}$/.test($('fone').value.replace(/\D/g, ''))) p.push(['fone', 'Escreva o telefone com DDD, como (11) 90000-0000.', 'Escrever seu telefone com DDD']);
   if (!d || d < hoje) p.push(['data', d ? 'Escolha um dia a partir de hoje.' : 'Escolha o dia.', 'Escolher o dia']);
@@ -77,8 +83,8 @@ const problemas = () => {
   return p;
 };
 const mostraErros = so => {
-  todos('form .erro').forEach(e => e.remove());
-  todos('#form [aria-invalid]').forEach(e => { e.removeAttribute('aria-invalid'); });
+  todos('#cardapio .erro, #form .erro').forEach(e => e.remove());
+  todos('#cardapio [aria-invalid], #form [aria-invalid]').forEach(e => { e.removeAttribute('aria-invalid'); });
   const p = problemas().filter(x => so ? x[0] === so : tentou);
   p.filter(x => x[1]).forEach(([id, texto]) => {
     const e = document.createElement('p');
@@ -99,10 +105,9 @@ const atualiza = () => {
     <span class="acoes"><span class="mais-menos"><button type="button" id="i-${i}-menos" data-i="${i}" data-v="-1" aria-label="Tirar um: ${esc(nome(l))}">−</button><output aria-label="Quantidade">${l.q}</output><button type="button" id="i-${i}-mais" data-i="${i}" data-v="1" aria-label="Colocar mais um: ${esc(nome(l))}">+</button></span>
     <button class="link" type="button" id="i-${i}-editar" data-i="${i}" aria-label="Personalizar: ${esc(nome(l))}">Personalizar</button></span></li>`).join('');
   todos('[data-add]').forEach(b => {
-    if (b.id === 'comecar') return;
     const q = doTamanho(b.dataset.add).reduce((a, l) => a + l.q, 0), [menos, conta] = b.parentElement.children, rotulo = b.getAttribute('aria-label').split(': ')[1];
     menos.hidden = conta.hidden = !q; conta.textContent = q;
-    b.textContent = q ? '+' : 'Adicionar'; b.classList.toggle('add', !q); b.setAttribute('aria-label', `${q ? 'Colocar mais um' : 'Adicionar'}: ${rotulo}`);
+    b.textContent = q ? '+' : 'Selecionar'; b.classList.toggle('add', !q); b.setAttribute('aria-label', `${q ? 'Colocar mais um' : 'Selecionar'}: ${rotulo}`);
   });
   $('num').textContent = s.n;
   $('barra-txt').textContent = `${s.n} ${s.n === 1 ? 'item' : 'itens'} • ${brl(s.v)}${s.falta ? ' +' : ''}`;
@@ -111,10 +116,11 @@ const atualiza = () => {
   $('ressalva').textContent = [s.falta && 'mais os itens a confirmar', ent && s.n && 'sem a entrega'].filter(Boolean).join(', ');
   $('volta').hidden = s.n > 0 || !ultimo.length; $('repetir2').hidden = !ultimo.length;
   $('volta-itens').textContent = ultimo.map(l => `${l.q}x ${nome(l)}`).join(', ');
-  for (const x of ['a', 'b']) {
-    if (modo) $(`${modo}-${x}`).checked = true; else todos(`[name=modo-${x}]`).forEach(r => { r.checked = false; });
-    $('box-' + x).hidden = !ent; $('ret-msg-' + x).hidden = modo !== 'ret';
-  }
+  todos('[name=modo-a]').forEach(r => { r.checked = r.value === modo; });
+  $('box-a').hidden = !ent; $('ret-msg-a').hidden = modo !== 'ret';
+  $('receber').hidden = !modo;
+  $('receber').firstElementChild.textContent = ent ? 'Entrega por aplicativo' + (texto('rua') ? ': ' + endereco() : '') : 'Retirada no Jd. São Luís';
+  todos('.limpar').forEach(b => { b.hidden = !(s.n || modo || ['data', 'hora', 'pag', 'obs'].some(texto)); });
   $('enviar').href = problemas().length ? '#pedido' : linkWhats();
   $('passo').hidden = true;
   mostraErros(); guarda(CHAVE);
@@ -235,17 +241,50 @@ $('itens').addEventListener('click', e => {
   const b = e.target.closest('[data-i]'); if (!b) return;
   const i = Number(b.dataset.i);
   if (!b.dataset.v) return abre(itens[i], i);
-  const copia = structuredClone(itens);
+  const copia = structuredClone(estado());
   itens[i].q = Math.min(99, itens[i].q + Number(b.dataset.v));
   if (itens[i].q < 1) { antes = copia; itens.splice(i, 1); atualiza(); avisa('Item retirado.', true); $('desfazer').focus({preventScroll: true}); } else atualiza();
 });
-$('limpar').addEventListener('click', () => { antes = itens; itens = []; tentou = false; atualiza(); avisa('Pedido limpo.', true); $('desfazer').focus({preventScroll: true}); });
-$('desfazer').addEventListener('click', () => { itens = antes; $('aviso').hidden = true; atualiza(); });
+// Limpar zera itens, retirada ou entrega, dia, horário, pagamento e observações. Nome, telefone e endereço ficam.
+todos('.limpar').forEach(b => b.addEventListener('click', () => {
+  antes = structuredClone(estado()); itens = []; modo = ''; tentou = false;
+  ['data', 'hora', 'pag', 'obs'].forEach(i => { $(i).value = ''; });
+  atualiza(); avisa('Pedido limpo.', true); $('desfazer').focus({preventScroll: true});
+}));
+$('desfazer').addEventListener('click', () => { aplica(antes); $('aviso').hidden = true; atualiza(); });
 todos('.repetir').forEach(b => b.addEventListener('click', () => { const s = le(ULTIMO); if (!s) return; aplica({...s, f: {...s.f, data: ''}}); atualiza(); vaiPara('enviar'); }));
-for (const x of ['a', 'b']) {
-  todos(`[name=modo-${x}]`).forEach(r => r.addEventListener('change', () => { modo = r.value; atualiza(); }));
-  $('end-' + x).addEventListener('input', () => { $(x === 'a' ? 'end-b' : 'end-a').value = $('end-' + x).value; atualiza(); });
-}
+todos('[name=modo-a]').forEach(r => r.addEventListener('change', () => { modo = r.value; atualiza(); }));
+
+/* CEP: busca a rua no ViaCEP e, se ele não responder, na BrasilAPI. Sem resposta, a pessoa digita. */
+const pega = async url => {
+  const r = await fetch(url, {signal: AbortSignal.timeout(5000), referrerPolicy: 'no-referrer'});
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+};
+const buscaCep = async n => {
+  try { const d = await pega(`https://viacep.com.br/ws/${n}/json/`); return !d || d.erro ? null : {rua: d.logradouro, bairro: d.bairro, cidade: d.localidade, uf: d.uf}; }
+  catch { const d = await pega(`https://brasilapi.com.br/api/cep/v1/${n}`); return d && {rua: d.street, bairro: d.neighborhood, cidade: d.city, uf: d.state}; }
+};
+const dizCep = t => { $('cep-msg').textContent = t; };
+let ultimoCep = '';
+$('cep').addEventListener('input', async () => {
+  const c = $('cep'), n = c.value.replace(/\D/g, '').slice(0, 8);
+  if (c.selectionStart === c.value.length) c.value = n.length > 5 ? n.slice(0, 5) + '-' + n.slice(5) : n;
+  if (n.length < 8) { ultimoCep = ''; return; }
+  if (n === ultimoCep) return;
+  ultimoCep = n; dizCep('Buscando o endereço...');
+  let d, falhou = false;
+  try { d = await buscaCep(n); } catch { falhou = true; }
+  if (ultimoCep !== n) return;   // a pessoa já mudou o CEP
+  if (falhou) return dizCep('Não consegui buscar agora. Preencha o endereço abaixo.');
+  if (!d) return dizCep('Não encontrei esse CEP. Confira os números ou preencha abaixo.');
+  $('rua').value = d.rua || ''; $('bairro').value = d.bairro || ''; $('cidade').value = d.cidade ? `${d.cidade}/${d.uf}` : '';
+  dizCep(d.rua ? 'Endereço encontrado. Falta o número.' : 'Encontrei a cidade. Complete a rua e o bairro.');
+  atualiza();
+  if (document.activeElement === c) $(d.rua ? 'numero' : 'rua').focus();
+});
+$('box-a').addEventListener('input', () => atualiza());
 $('fone').addEventListener('input', () => {
   const c = $('fone'), d = c.value.replace(/\D/g, '');
   if (c.selectionStart !== c.value.length || d.length > 11 || d.length < 3) return;
@@ -253,7 +292,7 @@ $('fone').addEventListener('input', () => {
   c.value = `(${d.slice(0, 2)}) ${d.slice(2, m)}` + (d.length > m ? '-' + d.slice(m) : '');
 });
 $('fone').addEventListener('blur', () => { if ($('fone').value && !tentou) mostraErros('fone'); });
-$('form').addEventListener('input', e => { if (!e.target.id.startsWith('end-') && !e.target.name?.startsWith('modo')) atualiza(); });
+$('form').addEventListener('input', e => { atualiza(); });
 $('form').addEventListener('submit', e => e.preventDefault());
 $('enviar').addEventListener('click', e => {
   const p = problemas();

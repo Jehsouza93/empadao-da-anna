@@ -22,14 +22,20 @@ def modo(x, titulo):
 <div class="modos" id="modos-{x}">
 <label>{LOJA}Retirar no Jd. São Luís<input type="radio" name="modo-{x}" id="ret-{x}" value="ret">{CERTO}</label>
 <label>{MOTO}Entrega por aplicativo<input type="radio" name="modo-{x}" id="ent-{x}" value="ent">{CERTO}</label></div>
-<div class="campo extra" id="box-{x}" hidden><label for="end-{x}">Endereço / Bairro</label><input id="end-{x}" autocomplete="street-address" maxlength="300" placeholder="Rua, número e bairro"></div>
+<div class="extra endereco" id="box-{x}" hidden>
+<div class="campo cep"><label for="cep">CEP</label><input id="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" aria-describedby="cep-msg"><p class="nota" id="cep-msg" role="status">Digite o CEP e o endereço aparece sozinho. <a target="_blank" rel="noopener" href="https://buscacepinter.correios.com.br/">Não sei meu CEP</a></p></div>
+<div class="campo larga"><label for="rua">Rua</label><input id="rua" autocomplete="address-line1" maxlength="120"></div>
+<div class="campo"><label for="numero">Número</label><input id="numero" maxlength="12"></div>
+<div class="campo"><label for="compl">Complemento (opcional)</label><input id="compl" autocomplete="address-line2" maxlength="80" placeholder="Apto, bloco, referência"></div>
+<div class="campo"><label for="bairro">Bairro</label><input id="bairro" autocomplete="address-level3" maxlength="80"></div>
+<div class="campo"><label for="cidade">Cidade</label><input id="cidade" autocomplete="address-level2" maxlength="80"></div></div>
 <p class="nota" id="ret-msg-{x}" hidden>Endereço exato enviado na confirmação pelo WhatsApp.</p></fieldset>'''
 
 def tamanho(s, t):
     alvo, item = f'{s["id"]}:{t["id"]}', html.escape(f'{s["nome"]}, {t["nome"]}')
     return f'''<div class="size"><span><b>{t["nome"]}</b><small>{marca(t["rende"])}</small></span><span class="preco">{brl(s["precos"][t["id"]])}</span><span class="qty">
 <button type="button" data-tira="{alvo}" aria-label="Tirar um: {item}" hidden>−</button><output aria-label="Quantidade: {item}" hidden>0</output>
-<button type="button" class="add" data-add="{alvo}" aria-label="Adicionar: {item}">Adicionar</button></span></div>'''
+<button type="button" class="add" data-add="{alvo}" aria-label="Selecionar: {item}">Selecionar</button></span></div>'''
 
 def sabor(s):
     selo = f'<span class="tag">{marca(s["selo"])}</span>' if "selo" in s else ""
@@ -48,7 +54,7 @@ link = lambda t: f'https://wa.me/{D["whats"]}?text=' + urllib.parse.quote(t)
 FESTA = link("Olá, Anna! Quero fazer uma encomenda grande.\n\nData:\nQuantidade:\nSabores:")
 festa = f'<article class="card festa"><div><h4>Precisa de mais para uma festa?</h4><p>Conte a data, a quantidade e os sabores.</p><a class="link" target="_blank" rel="noopener" href="{html.escape(FESTA)}">Combinar com a Anna</a></div></article>'
 cardapio = f'''<section class="cat" id="cat-empadoes" aria-label="Empadões"><div class="menu">{"".join(map(sabor, D["sabores"]))}</div></section>
-<section class="cat" id="cat-caixas"><h3>Caixas e combos</h3><div class="cards">{"".join(map(caixa, D["caixas"]))}{festa}</div></section>'''
+<section class="cat" id="cat-caixas" aria-label="Caixas e festas">{"<h3>Caixas e combos</h3>" if D["caixas"] else ""}<div class="{"cards" if D["caixas"] else ""}">{"".join(map(caixa, D["caixas"]))}{festa}</div></section>'''
 
 troca = {
     "CSS": le("estilo.css"), "JS": le("app.js"), "DADOS": json.dumps(D, ensure_ascii=False).replace("<", "\\u003c"),

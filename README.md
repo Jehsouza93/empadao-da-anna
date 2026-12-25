@@ -10,18 +10,17 @@ Cabeçalho fixo ........ marca, menu, sacola com quantidade
 Abertura .............. foto, título, [Montar meu pedido]
 Como funciona ......... 4 passos curtos
 Cardápio
-  Seletor ............. (✓) Retirar no Jd. São Luís | ( ) Entrega por aplicativo
-                        entrega: campo Endereço / Bairro
-                        retirada: aviso do endereço na confirmação
-  Repetir pedido ...... só para quem já pediu
-  Empadões ............ 4 sabores, 3 tamanhos, [Adicionar] ou [-] 1 [+]
-  Caixas e combos ..... Caixa com 4 > tela "Personalize seu pedido"
-                        Festa > conversa com a Anna no WhatsApp
+  Seletor ............. Retirar no Jd. São Luís | Entrega por aplicativo
+                        entrega: CEP preenche rua, bairro e cidade
+  Empadões ............ 4 sabores, 3 tamanhos, [Selecionar] ou [-] 1 [+]
+  Festa ............... conversa com a Anna no WhatsApp
 Seu pedido ............ caixinha, dados, dia e horário, pagamento, total, [Enviar pelo WhatsApp]
-Antes de encomendar ... prazo, horário, entrega, retirada
+                        [Personalizar] troca tamanho e sabor e inclui embalagem e bilhete
+Sobre nós
+Da panela ao forno
 Quem já provou ........ 3 depoimentos
-Quem faz, Da panela ao forno, Dúvidas
-Na caixinha, [Personalizar] troca tamanho e sabor e inclui embalagem e bilhete.
+Antes de encomendar ... prazo, horário, entrega, retirada
+Dúvidas
 Barra fixa ............ X itens • R$ XX,XX [Ver pedido]
 ```
 
@@ -36,8 +35,6 @@ Barra fixa ............ X itens • R$ XX,XX [Ver pedido]
 Em `dados.json`, tudo o que está entre colchetes `[assim]` aparece tracejado no site. Troque pelo dado real e tire os colchetes.
 Preço `null` aparece como "preço" e entra no pedido como "a confirmar". Troque pelo número, sem R$, como `48.5`.
 
-- Preço da caixa com 4 empadas e quantas pessoas serve
-- Se a caixa é mesmo um lançamento e se pode misturar sabores
 - Preço da embalagem para presente e nome dos adicionais
 - Prazo mínimo, dias e horários, bairros de entrega
 - Três depoimentos reais, com autorização de quem escreveu
