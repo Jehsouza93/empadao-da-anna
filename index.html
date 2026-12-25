@@ -100,9 +100,10 @@ fieldset{border:0;padding:0;margin:0}
 .about div{display:grid;gap:16px;justify-items:start}
 dl{margin:6px 0 0;width:100%}dl div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;border-top:1px solid var(--linha);padding:12px 0}
 dt{font-weight:600}dd{margin:0}
-.steps{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--espaco);counter-reset:p}
-.steps li{counter-increment:p;border-top:3px solid var(--verde);padding-top:16px}
-.steps li::before{content:counter(p);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--amarelo);color:var(--verde-escuro);font:400 21px/1 var(--titulo);margin-bottom:12px}
+#como-funciona{background:#fff;padding-block:clamp(28px,4vw,48px)}
+.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--espaco);counter-reset:p}
+.steps li{counter-increment:p;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;align-content:start}.steps p{grid-column:1/-1;font-size:15px;line-height:1.45;margin:0}
+.steps li::before{content:counter(p);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--amarelo);color:var(--verde-escuro);font:400 19px/1 var(--titulo)}
 .kitchen{background:var(--verde-escuro);color:var(--creme)}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--espaco);margin-top:28px}
 figure{margin:0}figure img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;border-radius:var(--raio)}figcaption{margin-top:10px}
@@ -137,12 +138,12 @@ form h3{color:var(--creme)}form .note:last-child{margin:0}
 @media(max-width:900px){header nav{gap:16px;font-size:15px}}
 @media(max-width:760px){header>nav{display:none}.mob{display:block}header .btn{padding:8px 14px}.fest img{height:min(70vw,340px)}.hero,.cols,.about,.fest{grid-template-columns:minmax(0,1fr)}.hero img{height:min(56vw,400px);order:-1;object-position:50% 85%}.hero>div{padding:22px 20px 28px;gap:16px}.facts{display:grid;gap:2px}.cols{grid-template-areas:"bag" "form" "end";grid-template-rows:none;gap:28px}footer{padding-bottom:96px!important}.brand{font-size:19px;gap:10px}header{gap:12px}
 #bar{inset:auto 12px 12px;gap:12px}}
-@media(max-width:620px){.sum li{flex-wrap:wrap;gap:4px 14px}.sum li>span:first-child{flex:1 0 100%}.sum li b{margin-right:auto}.menu,.steps{grid-template-columns:minmax(0,1fr)}
+@media(max-width:620px){.sum li{flex-wrap:wrap;gap:4px 14px}.sum li>span:first-child{flex:1 0 100%}.sum li b{margin-right:auto}.menu{grid-template-columns:minmax(0,1fr)}
 .menu{gap:16px;margin-top:20px}.word{display:none}.brand{white-space:nowrap;font-size:18px;gap:8px}.brand img{width:38px;height:38px}header{gap:8px}header .btn{padding:8px 12px;gap:7px}
 .dish{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:stretch}.dish>img,.dish>.nofoto{width:112px;height:100%;min-height:112px;aspect-ratio:auto}.dish>.nofoto{font-size:17px;padding:8px}
 .dish>div:not(.nofoto){display:contents}.dish .txt{padding:14px 16px;align-self:center}.dish .txt p{margin-bottom:0}.dish .sizes{grid-column:1/-1;padding:0 16px 6px}.size{grid-template-columns:minmax(0,1fr) auto auto}.size .qty{grid-column:3;grid-row:1}
 .tag{position:static;display:inline-block;margin-bottom:8px;font-size:13px;padding:3px 12px}
-.steps{gap:0}.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 16px;border-top:1px solid var(--linha);padding:14px 0}.steps li::before{grid-row:1/3;margin:0}
+.steps{gap:18px 16px}
 .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(var(--lateral)*-1);padding-inline:var(--lateral);scroll-padding-inline:var(--lateral)}.shots figure{flex:0 0 78%;scroll-snap-align:start}
 .about img{aspect-ratio:4/3;object-position:50% 25%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulo{animation:none}}
@@ -155,8 +156,8 @@ form h3{color:var(--creme)}form .note:last-child{margin:0}
 <body>
 <header>
 <a class="brand" href="#inicio"><img src="fotos/logo.webp" alt="" width="160" height="160">Empadão da Anna</a>
-<nav aria-label="Principal"><a href="#cardapio">Cardápio</a><a href="#como-funciona">Como funciona</a><a href="#quem-faz">Quem faz</a><a href="#duvidas">Dúvidas</a></nav>
-<details class="mob" id="mob"><summary>Menu</summary><nav aria-label="Menu do celular"><a href="#cardapio">Cardápio</a><a href="#como-funciona">Como funciona</a><a href="#quem-faz">Quem faz</a><a href="#duvidas">Dúvidas</a></nav></details>
+<nav aria-label="Principal"><a href="#como-funciona">Como funciona</a><a href="#cardapio">Cardápio</a><a href="#quem-faz">Quem faz</a><a href="#duvidas">Dúvidas</a></nav>
+<details class="mob" id="mob"><summary>Menu</summary><nav aria-label="Menu do celular"><a href="#como-funciona">Como funciona</a><a href="#cardapio">Cardápio</a><a href="#quem-faz">Quem faz</a><a href="#duvidas">Dúvidas</a></nav></details>
 <a class="btn cart" href="#pedido"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/></svg><span class="word">Pedido</span><span id="count" aria-label="itens">0</span></a>
 </header>
 <main id="inicio">
@@ -167,6 +168,15 @@ form h3{color:var(--creme)}form .note:last-child{margin:0}
 <img src="fotos/hero.webp" fetchpriority="high" width="760" height="883" alt="Três empadões dourados em formas de alumínio">
 </section>
 <div class="band facts"><span>Individual a partir de R$ 18,00</span><span>Retirada ou entrega por aplicativo</span><span>Pix, crédito e débito</span></div>
+<section class="band" id="como-funciona">
+<h2>Como funciona</h2>
+<ol class="steps">
+<li><h3>Escolha</h3><p>Sabores e tamanhos no cardápio.</p></li>
+<li><h3>Preencha</h3><p>Seu nome, telefone e como quer receber.</p></li>
+<li><h3>Envie</h3><p>O pedido já vai escrito no WhatsApp.</p></li>
+<li><h3>Combine</h3><p>A Anna confirma horário e pagamento.</p></li>
+</ol>
+</section>
 <section class="band" id="cardapio">
 <h2>Cardápio</h2>
 <p class="sub">Toque em Adicionar no tamanho que quiser. Pode misturar sabores.</p>
@@ -234,15 +244,6 @@ form h3{color:var(--creme)}form .note:last-child{margin:0}
 <div><h2>Encomenda para festa ou empresa?</h2>
 <p>Conte para a Anna a data, a quantidade e os sabores. Ela responde com o que dá para preparar.</p>
 <a class="btn" id="grande" target="_blank" rel="noopener" href="#pedido">Combinar encomenda</a></div>
-</section>
-<section class="band" id="como-funciona">
-<h2>Como funciona</h2>
-<ol class="steps">
-<li><h3>Escolha</h3><p>Adicione os sabores e tamanhos no cardápio.</p></li>
-<li><h3>Preencha</h3><p>Diga seu nome, telefone e se quer retirar ou receber.</p></li>
-<li><h3>Envie</h3><p>O WhatsApp abre com o pedido escrito. Toque em enviar.</p></li>
-<li><h3>Combine</h3><p>A Anna confirma o pedido, o horário e o pagamento com você.</p></li>
-</ol>
 </section>
 <section class="band faq" id="duvidas">
 <h2>Dúvidas</h2>
