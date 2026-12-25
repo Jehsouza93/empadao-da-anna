@@ -280,7 +280,7 @@ const semFoto = i => { const d = document.createElement('div'); d.className = 'n
 document.addEventListener('error', e => { if (e.target.tagName === 'IMG' && e.target.closest('.dish,.hero,.about,.fest')) semFoto(e.target); }, true);
 
 $('menu').innerHTML = SABORES.map(s => `<article class="dish" id="sabor-${s.id}">
-  <img src="${FOTOS[s.id]}" alt="${s.alt}" width="${s.largura}" height="${s.altura}" loading="lazy" decoding="async">
+  <img src="${FOTOS[s.id]}" alt="${s.alt}" width="${s.largura}" height="${s.altura}" fetchpriority="low" decoding="async">
   <div><div class="txt">${s.selo ? `<span class="tag">${s.selo}</span>` : ''}<h3>${s.nome}</h3><p>${s.desc}</p></div>
   <div class="sizes">${s.precos.map((p,i) => {
     const k = s.id+'-'+i, t = `${s.nome}, ${TAMANHOS[i]}`;
