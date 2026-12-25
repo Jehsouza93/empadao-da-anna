@@ -122,6 +122,9 @@ footer span:first-child{margin-right:auto}
 #bar{inset:auto 12px 12px;justify-content:space-between}}
 @media(max-width:620px){.sum li{flex-wrap:wrap;gap:4px 14px}.sum li>span:first-child{flex:1 0 100%}.sum li b{margin-right:auto}.menu,.steps,.shots{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* No Netlify grátis há um selo no canto inferior direito: sobe os botões fixos para ele não cobrir */
+.selo-netlify #bar,.selo-netlify #toast{bottom:80px}
+.selo-netlify footer{padding-bottom:160px!important}
 </style>
 </head>
 <body>
@@ -392,6 +395,7 @@ document.addEventListener('click', e => {
 document.querySelectorAll('.wa').forEach(a => { a.href = `https://wa.me/${WHATS}`; a.textContent = WHATS_TEXTO; });
 $('grande').href = `https://wa.me/${WHATS}?text=${encodeURIComponent('Olá, Anna! Quero fazer uma encomenda grande.\n\nData:\nQuantidade:\nSabores:')}`;
 $('data').min = today;
+if (location.hostname.endsWith('.netlify.app')) document.documentElement.classList.add('selo-netlify');
 const io = new IntersectionObserver(([e]) => { $('bar').style.visibility = e.isIntersecting ? 'hidden' : ''; });
 io.observe($('pedido'));
 update.ready = window.claude?.hot?.ready ? window.claude.hot.ready(load) : load(window.claude?.hot?.data);
